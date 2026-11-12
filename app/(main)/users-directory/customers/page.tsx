@@ -14,7 +14,8 @@ import {
   Trash2
 } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -38,12 +39,24 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Pagination } from "@/components/table/pagination";
 import { CustomerRegistrationForm } from "./_components/customer-registration-form";
 
-export default function CustomerDirectoryPage() {
+function CustomerDirectoryContent() {
   const [customers, setCustomers] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [view, setView] = useState<"list" | "register">("list");
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const returnTo = searchParams.get("returnTo") || searchParams.get("from");
+
+  const handleBack = () => {
+    if (returnTo) {
+      router.push(returnTo);
+    } else if (typeof window !== "undefined" && window.history.length > 1) {
+      router.back();
+    } else {
+      router.push("/dashboard");
+    }
+  };
   
   const [currentPage, setCurrentPage] = useState(1);
   const [pagination, setPagination] = useState<any>(null);
@@ -140,16 +153,23 @@ export default function CustomerDirectoryPage() {
     <div className="p-0 sm:p-4 md:p-6 max-w-[1500px] mx-auto space-y-8 animate-in fade-in duration-500">
       <div className="space-y-1">
         <div className="flex items-center gap-2 text-slate-700 text-[13px] mb-1">
-          <Link href="/dashboard" className="hover:text-[#0064cb] transition-colors">Dashboard</Link>
+          <Link href={returnTo || "/dashboard"} className="hover:text-[#0064cb] transition-colors">
+            {returnTo === "/new-work-order" ? "New Work Order" : "Dashboard"}
+          </Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-slate-700">Users Directory</span>
           <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-slate-600 font-medium">Customers</span>
         </div>
         <div className="flex items-center gap-3">
-          <Link href="/dashboard" className="p-2 bg-white rounded-lg border border-slate-200 text-slate-700 hover:text-[#0064cb] transition-all">
+          <button
+            type="button"
+            onClick={handleBack}
+            className="p-2 bg-white rounded-lg border border-slate-200 text-slate-700 hover:text-[#0064cb] transition-all cursor-pointer"
+            title="Go back"
+          >
             <ArrowLeft className="w-4 h-4" />
-          </Link>
+          </button>
           <h1 className="text-2xl font-bold text-slate-900">Customers Directory</h1>
         </div>
       </div>
@@ -310,5 +330,21 @@ export default function CustomerDirectoryPage() {
         isLoading={isDialogLoading}
       />
     </div>
+  );
+}
+
+
+export default function CustomerDirectoryPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="p-4 md:p-6 max-w-[1500px] mx-auto space-y-8 animate-in fade-in duration-500">
+          <Skeleton className="h-8 w-48 rounded-lg" />
+          <Skeleton className="h-[600px] w-full rounded-2xl" />
+        </div>
+      }
+    >
+      <CustomerDirectoryContent />
+    </Suspense>
   );
 }
