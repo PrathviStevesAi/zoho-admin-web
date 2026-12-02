@@ -770,17 +770,27 @@ export default function GuardDirectoryPage() {
                             </TableCell>
                             <TableCell className="py-4 px-4">
                               {(() => {
-                                const isActive = guard.account_status
-                                  ? guard.account_status.toLowerCase() === "active"
-                                  : guard.status !== false;
+                                const statusVal = guard.account_status
+                                  ? String(guard.account_status).toLowerCase()
+                                  : guard.status !== false
+                                    ? "active"
+                                    : "inactive";
+                                const badgeClass =
+                                  statusVal === "active"
+                                    ? "bg-green-50 text-green-600 border-green-200"
+                                    : statusVal === "inactive"
+                                      ? "bg-amber-50 text-amber-600 border-amber-200"
+                                      : statusVal === "blocked"
+                                        ? "bg-red-50 text-red-600 border-red-200"
+                                        : statusVal === "archived"
+                                          ? "bg-slate-100 text-slate-600 border-slate-200"
+                                          : "bg-slate-100 text-slate-600 border-slate-200";
                                 return (
                                   <span className={cn(
                                     "px-2 py-0.5 rounded-full text-[9px] font-bold uppercase border whitespace-nowrap",
-                                    isActive
-                                      ? "bg-green-50 text-green-600 border-green-200"
-                                      : "bg-red-50 text-red-600 border-red-200"
+                                    badgeClass
                                   )}>
-                                    {isActive ? "Active" : "Inactive"}
+                                    {statusVal}
                                   </span>
                                 );
                               })()}

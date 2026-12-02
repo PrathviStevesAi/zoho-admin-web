@@ -492,7 +492,11 @@ export function SelectUserDialog({ isOpen, onClose, onSelect, selectedShiftIds, 
                   ))
                 ) : guards.length > 0 ? (
                   guards.map((guard, index) => {
-                    const isActive = guard.account_status === "active" || guard.status === true || guard.status === "active";
+                    const statusVal = guard.account_status
+                      ? String(guard.account_status).toLowerCase()
+                      : (guard.status === true || guard.status === "active")
+                        ? "active"
+                        : "inactive";
                     return (
                       <TableRow key={guard.guard_id} className="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
                         <TableCell className="py-5 px-6 border-r border-slate-50/50">
@@ -542,9 +546,15 @@ export function SelectUserDialog({ isOpen, onClose, onSelect, selectedShiftIds, 
                         <TableCell className="py-5 px-6 border-r border-slate-50/50 text-center">
                           <span className={cn(
                             "px-2 py-1 rounded-full text-[10px] font-bold uppercase",
-                            isActive ? "bg-green-50 text-green-600" : "bg-red-50 text-red-600"
+                            statusVal === "active"
+                              ? "bg-green-50 text-green-600"
+                              : statusVal === "inactive"
+                                ? "bg-amber-50 text-amber-600"
+                                : statusVal === "blocked"
+                                  ? "bg-red-50 text-red-600"
+                                  : "bg-slate-100 text-slate-600"
                           )}>
-                            {isActive ? "Active" : "Inactive"}
+                            {statusVal}
                           </span>
                         </TableCell>
                         <TableCell className="text-[13px] text-slate-700 py-5 px-6 border-r border-slate-50/50 text-center">
