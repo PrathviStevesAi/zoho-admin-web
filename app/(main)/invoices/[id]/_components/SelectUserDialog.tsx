@@ -55,7 +55,8 @@ export function SelectUserDialog({ isOpen, onClose, onSelect, selectedShiftIds, 
     state: "All State",
     city: "All City",
     service: "All",
-    level: "All"
+    level: "All",
+    account_status: "active"
   });
   const [locations, setLocations] = useState<{ countries: string[], states: string[], cities: string[] }>({
     countries: [],
@@ -109,7 +110,8 @@ export function SelectUserDialog({ isOpen, onClose, onSelect, selectedShiftIds, 
         state: "All State",
         city: "All City",
         service: "All",
-        level: "All"
+        level: "All",
+        account_status: "active"
       });
       setShowMobileFilters(false);
     }
@@ -159,7 +161,7 @@ export function SelectUserDialog({ isOpen, onClose, onSelect, selectedShiftIds, 
   const loadGuards = useCallback(async (page: number = 1) => {
     setIsLoadingGuards(true);
     const params: FetchGuardsByLocationParams = {
-      account_status: "active",
+      account_status: userFilters.account_status || "active",
       page: page
     };
 
@@ -256,107 +258,75 @@ export function SelectUserDialog({ isOpen, onClose, onSelect, selectedShiftIds, 
 
         <div className="p-6 pt-0 pb-0 space-y-4 flex-1 flex flex-col min-h-0 overflow-hidden">
           <div className="space-y-3">
-            {mode === "lead" ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <Label htmlFor="hourly_rate" className="text-[13px] font-medium text-slate-700">
-                    {hourlyRateLabel}
-                  </Label>
-                  <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">$</span>
-                    <Input
-                      id="hourly_rate"
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      value={hourlyRate}
-                      onChange={(e) => setHourlyRate(e.target.value)}
-                      placeholder="0.00"
-                      className="h-10 pl-7 bg-white border-slate-200 focus:border-[#0064cb] focus:ring-[#0064cb]/10 rounded-lg text-sm"
-                    />
-                  </div>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-3 items-end">
-                  <div className="space-y-1.5 flex-1 w-full">
-                    <Label className="text-[13px] font-medium text-slate-700">Search</Label>
-                    <div className="relative w-full">
-                      <Input
-                        value={userSearchQuery || ""}
-                        onChange={(e) => setUserSearchQuery(e.target.value)}
-                        placeholder="Search name or email..."
-                        className="w-full h-10 bg-white border-slate-200 focus:border-[#0064cb] focus:ring-[#0064cb]/10 rounded-lg text-sm"
-                      />
-                      {userSearchQuery && (
-                        <button
-                          onClick={() => setUserSearchQuery("")}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 hover:text-slate-800"
-                        >
-                          <XCircle className="w-4 h-4" />
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setShowMobileFilters(prev => !prev)}
-                    className="md:hidden self-end h-10 px-4 rounded-lg font-bold text-xs border border-slate-200 text-slate-600 hover:bg-slate-50 transition-all flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
-                  >
-                    <span>{showMobileFilters ? "Hide Filters" : "Show Filters"}</span>
-                    <span className={`transition-transform duration-200 text-[9px] ${showMobileFilters ? "rotate-180" : ""}`}>▼</span>
-                  </button>
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+              <div className="space-y-1.5 md:col-span-4 w-full">
+                <Label htmlFor={mode === "lead" ? "hourly_rate" : "flat_qc_rate"} className="text-[13px] font-medium text-slate-700">
+                  {mode === "lead" ? hourlyRateLabel : flatQcRateLabel}
+                </Label>
+                <div className="relative">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">$</span>
+                  <Input
+                    id={mode === "lead" ? "hourly_rate" : "flat_qc_rate"}
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={mode === "lead" ? hourlyRate : flatQcRate}
+                    onChange={(e) => mode === "lead" ? setHourlyRate(e.target.value) : setFlatQcRate(e.target.value)}
+                    placeholder="0.00"
+                    className="h-10 pl-7 bg-white border-slate-200 focus:border-[#0064cb] focus:ring-[#0064cb]/10 rounded-lg text-sm"
+                  />
                 </div>
               </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <Label htmlFor="flat_qc_rate" className="text-[13px] font-medium text-slate-700">
-                    {flatQcRateLabel}
-                  </Label>
-                  <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">$</span>
-                    <Input
-                      id="flat_qc_rate"
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      value={flatQcRate}
-                      onChange={(e) => setFlatQcRate(e.target.value)}
-                      placeholder="0.00"
-                      className="h-10 pl-7 bg-white border-slate-200 focus:border-[#0064cb] focus:ring-[#0064cb]/10 rounded-lg text-sm"
-                    />
-                  </div>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-3 items-end">
-                  <div className="space-y-1.5 flex-1 w-full">
-                    <Label className="text-[13px] font-medium text-slate-700">Search</Label>
-                    <div className="relative w-full">
-                      <Input
-                        value={userSearchQuery || ""}
-                        onChange={(e) => setUserSearchQuery(e.target.value)}
-                        placeholder="Search name or email..."
-                        className="w-full h-10 bg-white border-slate-200 focus:border-[#0064cb] focus:ring-[#0064cb]/10 rounded-lg text-sm"
-                      />
-                      {userSearchQuery && (
-                        <button
-                          onClick={() => setUserSearchQuery("")}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 hover:text-slate-800"
-                        >
-                          <XCircle className="w-4 h-4" />
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setShowMobileFilters(prev => !prev)}
-                    className="md:hidden self-end h-10 px-4 rounded-lg font-bold text-xs border border-slate-200 text-slate-600 hover:bg-slate-50 transition-all flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
-                  >
-                    <span>{showMobileFilters ? "Hide Filters" : "Show Filters"}</span>
-                    <span className={`transition-transform duration-200 text-[9px] ${showMobileFilters ? "rotate-180" : ""}`}>▼</span>
-                  </button>
+
+              <div className="space-y-1.5 md:col-span-5 w-full">
+                <Label className="text-[13px] font-medium text-slate-700">Search</Label>
+                <div className="relative w-full">
+                  <Input
+                    value={userSearchQuery || ""}
+                    onChange={(e) => setUserSearchQuery(e.target.value)}
+                    placeholder="Search name or email..."
+                    className="w-full h-10 bg-white border-slate-200 focus:border-[#0064cb] focus:ring-[#0064cb]/10 rounded-lg text-sm"
+                  />
+                  {userSearchQuery && (
+                    <button
+                      onClick={() => setUserSearchQuery("")}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 hover:text-slate-800"
+                    >
+                      <XCircle className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
               </div>
-            )}
+
+              <div className="flex flex-col sm:flex-row gap-3 items-end md:col-span-3 w-full">
+                <div className="space-y-1.5 flex-1 w-full">
+                  <Label className="text-[13px] font-medium text-slate-700">Status</Label>
+                  <Select
+                    value={userFilters.account_status}
+                    onValueChange={(val) => {
+                      setUserFilters(prev => ({ ...prev, account_status: val }));
+                    }}
+                  >
+                    <SelectTrigger className="w-full !h-10 bg-white border-slate-200 focus:ring-[#0064cb]/10 focus:border-[#0064cb] rounded-lg cursor-pointer">
+                      <SelectValue placeholder="Active" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white border-slate-200 shadow-xl z-[200]">
+                      <SelectItem value="all" className="cursor-pointer">All</SelectItem>
+                      <SelectItem value="active" className="cursor-pointer">Active</SelectItem>
+                      <SelectItem value="inactive" className="cursor-pointer">Inactive</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowMobileFilters(prev => !prev)}
+                  className="md:hidden self-end h-10 px-4 rounded-lg font-bold text-xs border border-slate-200 text-slate-600 hover:bg-slate-50 transition-all flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto shrink-0"
+                >
+                  <span>{showMobileFilters ? "Hide Filters" : "Show Filters"}</span>
+                  <span className={`transition-transform duration-200 text-[9px] ${showMobileFilters ? "rotate-180" : ""}`}>▼</span>
+                </button>
+              </div>
+            </div>
 
             <div className={cn(
               "grid grid-cols-1 md:grid-cols-5 gap-4 md:grid",
@@ -458,6 +428,7 @@ export function SelectUserDialog({ isOpen, onClose, onSelect, selectedShiftIds, 
                   </SelectContent>
                 </Select>
               </div>
+
             </div>
           </div>
 
@@ -477,10 +448,10 @@ export function SelectUserDialog({ isOpen, onClose, onSelect, selectedShiftIds, 
                       <Info className="w-3.5 h-3.5 text-slate-400" />
                     </div>
                   </TableHead>
+                  <TableHead className="text-[11px] font-bold text-slate-700 uppercase tracking-wider py-4 px-6 border-r border-slate-100 text-center">STATUS</TableHead>
                   <TableHead className="text-[11px] font-bold text-slate-700 uppercase tracking-wider py-4 px-6 border-r border-slate-100 text-center">ARMED</TableHead>
                   <TableHead className="text-[11px] font-bold text-slate-700 uppercase tracking-wider py-4 px-6 border-r border-slate-100 text-center">UNARMED</TableHead>
-                  <TableHead className="text-[11px] font-bold text-slate-700 uppercase tracking-wider py-4 px-6 border-r border-slate-100">ADDRESS</TableHead>
-                  <TableHead className="text-[11px] font-bold text-slate-700 uppercase tracking-wider py-4 px-6">STATUS</TableHead>
+                  <TableHead className="text-[11px] font-bold text-slate-700 uppercase tracking-wider py-4 px-6">ADDRESS</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -506,16 +477,16 @@ export function SelectUserDialog({ isOpen, onClose, onSelect, selectedShiftIds, 
                         <Skeleton className="h-4 w-16 rounded" />
                       </TableCell>
                       <TableCell className="py-4 px-6 border-r border-slate-50/50 text-center">
+                        <Skeleton className="h-5 w-14 rounded-full mx-auto" />
+                      </TableCell>
+                      <TableCell className="py-4 px-6 border-r border-slate-50/50 text-center">
                         <Skeleton className="h-4 w-8 rounded mx-auto" />
                       </TableCell>
                       <TableCell className="py-4 px-6 border-r border-slate-50/50 text-center">
                         <Skeleton className="h-4 w-8 rounded mx-auto" />
                       </TableCell>
-                      <TableCell className="py-4 px-6 border-r border-slate-50/50">
-                        <Skeleton className="h-4 w-32 rounded" />
-                      </TableCell>
                       <TableCell className="py-4 px-6">
-                        <Skeleton className="h-5 w-14 rounded-full mx-auto" />
+                        <Skeleton className="h-4 w-32 rounded" />
                       </TableCell>
                     </TableRow>
                   ))
@@ -568,22 +539,22 @@ export function SelectUserDialog({ isOpen, onClose, onSelect, selectedShiftIds, 
                             )}
                           </div>
                         </TableCell>
-                        <TableCell className="text-[13px] text-slate-700 py-5 px-6 border-r border-slate-50/50 text-center">
-                          {guard.armed ? "Yes" : "No"}
-                        </TableCell>
-                        <TableCell className="text-[13px] text-slate-700 py-5 px-6 border-r border-slate-50/50 text-center">
-                          {guard.unarmed ? "Yes" : "No"}
-                        </TableCell>
-                        <TableCell className="text-[13px] text-slate-700 py-5 px-6 border-r border-slate-50/50">
-                          {guard.address || "-"}
-                        </TableCell>
-                        <TableCell className="py-5 px-6">
+                        <TableCell className="py-5 px-6 border-r border-slate-50/50 text-center">
                           <span className={cn(
                             "px-2 py-1 rounded-full text-[10px] font-bold uppercase",
                             isActive ? "bg-green-50 text-green-600" : "bg-red-50 text-red-600"
                           )}>
                             {isActive ? "Active" : "Inactive"}
                           </span>
+                        </TableCell>
+                        <TableCell className="text-[13px] text-slate-700 py-5 px-6 border-r border-slate-50/50 text-center">
+                          {guard.armed ? "Yes" : "No"}
+                        </TableCell>
+                        <TableCell className="text-[13px] text-slate-700 py-5 px-6 border-r border-slate-50/50 text-center">
+                          {guard.unarmed ? "Yes" : "No"}
+                        </TableCell>
+                        <TableCell className="text-[13px] text-slate-700 py-5 px-6">
+                          {guard.address || "-"}
                         </TableCell>
                       </TableRow>
                     );

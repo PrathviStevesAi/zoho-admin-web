@@ -73,7 +73,8 @@ export function NewAssignGuardPanel({ onSelect, onClose, assigningGuardId, isRea
     state: "",
     city: "",
     service: "All",
-    level: "All"
+    level: "All",
+    account_status: "active"
   });
   const [locations, setLocations] = useState<{ countries: string[], states: string[], cities: string[] }>({
     countries: [],
@@ -119,7 +120,7 @@ export function NewAssignGuardPanel({ onSelect, onClose, assigningGuardId, isRea
   const loadGuards = useCallback(async (page: number = 1) => {
     setIsLoadingGuards(true);
     const params: FetchGuardsByLocationParams = {
-      account_status: "active",
+      account_status: filters.account_status || "active",
       page: page
     };
 
@@ -187,6 +188,14 @@ export function NewAssignGuardPanel({ onSelect, onClose, assigningGuardId, isRea
     setHourlyRate("");
     setFlatQcRate("");
     setSearchQuery("");
+    setFilters({
+      country: "",
+      state: "",
+      city: "",
+      service: "All",
+      level: "All",
+      account_status: "active"
+    });
     setCurrentPage(1);
     setGuards([]);
     setPagination({
@@ -244,8 +253,8 @@ export function NewAssignGuardPanel({ onSelect, onClose, assigningGuardId, isRea
 
       <div className="px-6 pb-4 border-b border-slate-100 space-y-3">
         {isReassign ? (
-          <div className="w-full">
-            <div className="space-y-1.5">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+            <div className="space-y-1.5 md:col-span-6 w-full">
               <Label className="text-[13px] font-medium text-slate-700">Search</Label>
               <div className="relative w-full">
                 <Input
@@ -262,66 +271,69 @@ export function NewAssignGuardPanel({ onSelect, onClose, assigningGuardId, isRea
                     <XCircle className="w-4 h-4" />
                   </button>
                 )}
-              </div>
-            </div>
-          </div>
-        ) : assignRole === "standby_guard" ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
-            <div className="space-y-1.5">
-              <Label className="text-[13px] font-medium text-slate-700">{flatQcRateLabel}</Label>
-              <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">$</span>
-                <Input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={flatQcRate}
-                  onChange={(e) => setFlatQcRate(e.target.value)}
-                  placeholder="0.00"
-                  className="h-10 pl-7 bg-white border-slate-200 focus:border-[#0064cb] focus:ring-[#0064cb]/10 rounded-lg text-sm"
-                />
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              <Label className="text-[13px] font-medium text-slate-700">Search</Label>
-              <div className="relative w-full">
-                <Input
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search name or email..."
-                  className="w-full h-10 bg-white border-slate-200 focus:border-[#0064cb] focus:ring-[#0064cb]/10 rounded-lg text-sm"
-                />
-                {searchQuery && (
-                  <button
-                    onClick={() => setSearchQuery("")}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 hover:text-slate-800"
-                  >
-                    <XCircle className="w-4 h-4" />
-                  </button>
-                )}
-              </div>
+            <div className="space-y-1.5 md:col-span-3 w-full">
+              <Label className="text-[13px] font-medium text-slate-700">Status</Label>
+              <Select
+                value={filters.account_status}
+                onValueChange={(val) => {
+                  setFilters(prev => ({ ...prev, account_status: val }));
+                }}
+              >
+                <SelectTrigger className="w-full !h-10 bg-white border-slate-200 focus:ring-[#0064cb]/10 focus:border-[#0064cb] rounded-lg cursor-pointer">
+                  <SelectValue placeholder="Active" />
+                </SelectTrigger>
+                <SelectContent className="bg-white border-slate-200 shadow-xl z-[200]">
+                  <SelectItem value="all" className="cursor-pointer">All</SelectItem>
+                  <SelectItem value="active" className="cursor-pointer">Active</SelectItem>
+                  <SelectItem value="inactive" className="cursor-pointer">Inactive</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-1.5 md:col-span-3 w-full">
+              <Label className="text-[13px] font-medium text-slate-700">Guard Level</Label>
+              <Select
+                value={filters.level}
+                onValueChange={(val) => {
+                  setFilters(prev => ({ ...prev, level: val }));
+                }}
+              >
+                <SelectTrigger className="w-full !h-10 bg-white border-slate-200 focus:ring-[#0064cb]/10 focus:border-[#0064cb] rounded-lg cursor-pointer">
+                  <SelectValue placeholder="All" />
+                </SelectTrigger>
+                <SelectContent className="bg-white border-slate-200 shadow-xl z-[200]">
+                  <SelectItem value="All">All</SelectItem>
+                  <SelectItem value="1">1 Star</SelectItem>
+                  <SelectItem value="2">2 Stars</SelectItem>
+                  <SelectItem value="3">3 Stars</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
-            <div className="space-y-1.5">
-              <Label className="text-[13px] font-medium text-slate-700">{hourlyRateLabel}</Label>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+            <div className="space-y-1.5 md:col-span-4 w-full">
+              <Label className="text-[13px] font-medium text-slate-700">
+                {assignRole === "standby_guard" ? flatQcRateLabel : hourlyRateLabel}
+              </Label>
               <div className="relative">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">$</span>
                 <Input
                   type="number"
                   min="0"
                   step="0.01"
-                  value={hourlyRate}
-                  onChange={(e) => setHourlyRate(e.target.value)}
+                  value={assignRole === "standby_guard" ? flatQcRate : hourlyRate}
+                  onChange={(e) => assignRole === "standby_guard" ? setFlatQcRate(e.target.value) : setHourlyRate(e.target.value)}
                   placeholder="0.00"
                   className="h-10 pl-7 bg-white border-slate-200 focus:border-[#0064cb] focus:ring-[#0064cb]/10 rounded-lg text-sm"
                 />
               </div>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 md:col-span-5 w-full">
               <Label className="text-[13px] font-medium text-slate-700">Search</Label>
               <div className="relative w-full">
                 <Input
@@ -339,6 +351,25 @@ export function NewAssignGuardPanel({ onSelect, onClose, assigningGuardId, isRea
                   </button>
                 )}
               </div>
+            </div>
+
+            <div className="space-y-1.5 md:col-span-3 w-full">
+              <Label className="text-[13px] font-medium text-slate-700">Status</Label>
+              <Select
+                value={filters.account_status}
+                onValueChange={(val) => {
+                  setFilters(prev => ({ ...prev, account_status: val }));
+                }}
+              >
+                <SelectTrigger className="w-full !h-10 bg-white border-slate-200 focus:ring-[#0064cb]/10 focus:border-[#0064cb] rounded-lg cursor-pointer">
+                  <SelectValue placeholder="Active" />
+                </SelectTrigger>
+                <SelectContent className="bg-white border-slate-200 shadow-xl z-[200]">
+                  <SelectItem value="all" className="cursor-pointer">All</SelectItem>
+                  <SelectItem value="active" className="cursor-pointer">Active</SelectItem>
+                  <SelectItem value="inactive" className="cursor-pointer">Inactive</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
           </div>
         )}
@@ -355,7 +386,7 @@ export function NewAssignGuardPanel({ onSelect, onClose, assigningGuardId, isRea
         </div>
 
         <div className={cn(
-          "grid grid-cols-1 md:grid-cols-5 gap-4 md:grid",
+          isReassign ? "grid grid-cols-1 md:grid-cols-4 gap-4 md:grid" : "grid grid-cols-1 md:grid-cols-5 gap-4 md:grid",
           showMobileFilters ? "grid" : "hidden"
         )}>
           <div className="space-y-1.5 w-full">
@@ -435,25 +466,27 @@ export function NewAssignGuardPanel({ onSelect, onClose, assigningGuardId, isRea
             </Select>
           </div>
 
-          <div className="space-y-1.5 w-full">
-            <Label className="text-[13px] font-medium text-slate-700">Guard Level</Label>
-            <Select
-              value={filters.level}
-              onValueChange={(val) => {
-                setFilters(prev => ({ ...prev, level: val }));
-              }}
-            >
-              <SelectTrigger className="w-full !h-10 bg-white border-slate-200 focus:ring-[#0064cb]/10 focus:border-[#0064cb] rounded-lg">
-                <SelectValue placeholder="All" />
-              </SelectTrigger>
-              <SelectContent className="bg-white border-slate-200 shadow-xl z-[200]">
-                <SelectItem value="All">All</SelectItem>
-                <SelectItem value="1">1 Star</SelectItem>
-                <SelectItem value="2">2 Stars</SelectItem>
-                <SelectItem value="3">3 Stars</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+          {!isReassign && (
+            <div className="space-y-1.5 w-full">
+              <Label className="text-[13px] font-medium text-slate-700">Guard Level</Label>
+              <Select
+                value={filters.level}
+                onValueChange={(val) => {
+                  setFilters(prev => ({ ...prev, level: val }));
+                }}
+              >
+                <SelectTrigger className="w-full !h-10 bg-white border-slate-200 focus:ring-[#0064cb]/10 focus:border-[#0064cb] rounded-lg">
+                  <SelectValue placeholder="All" />
+                </SelectTrigger>
+                <SelectContent className="bg-white border-slate-200 shadow-xl z-[200]">
+                  <SelectItem value="All">All</SelectItem>
+                  <SelectItem value="1">1 Star</SelectItem>
+                  <SelectItem value="2">2 Stars</SelectItem>
+                  <SelectItem value="3">3 Stars</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          )}
         </div>
       </div>
 

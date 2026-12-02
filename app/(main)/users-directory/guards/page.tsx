@@ -94,6 +94,7 @@ export default function GuardDirectoryPage() {
   const [serviceFilter, setServiceFilter] = useState("all");
   const [guardLevelFilter, setGuardLevelFilter] = useState("all");
   const [appDownloadedFilter, setAppDownloadedFilter] = useState("all");
+  const [accountStatusFilter, setAccountStatusFilter] = useState<"all" | "active" | "inactive" | "blocked" | "archived">("active");
   const [selectedCountry, setSelectedCountry] = useState("all");
   const [selectedState, setSelectedState] = useState("all");
   const [selectedCity, setSelectedCity] = useState("all");
@@ -116,6 +117,7 @@ export default function GuardDirectoryPage() {
     serviceFilter !== "all" ||
     guardLevelFilter !== "all" ||
     appDownloadedFilter !== "all" ||
+    accountStatusFilter !== "active" ||
     selectedCountry !== "all" ||
     selectedState !== "all" ||
     selectedCity !== "all";
@@ -125,6 +127,7 @@ export default function GuardDirectoryPage() {
     setServiceFilter("all");
     setGuardLevelFilter("all");
     setAppDownloadedFilter("all");
+    setAccountStatusFilter("active");
     setSelectedCountry("all");
     setSelectedState("all");
     setSelectedCity("all");
@@ -176,7 +179,7 @@ export default function GuardDirectoryPage() {
       setIsLoading(true);
       const params: FetchGuardsByLocationParams = {
         page: currentPage,
-        account_status: "active",
+        account_status: accountStatusFilter,
       };
 
       if (debouncedSearchQuery && debouncedSearchQuery.trim()) {
@@ -239,6 +242,7 @@ export default function GuardDirectoryPage() {
     serviceFilter,
     guardLevelFilter,
     appDownloadedFilter,
+    accountStatusFilter,
     selectedCountry,
     selectedState,
     selectedCity,
@@ -473,7 +477,7 @@ export default function GuardDirectoryPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
                   <div className="space-y-1.5 w-full">
                     <Label className="text-xs font-semibold text-slate-700">Country</Label>
                     {renderLocationSelect(
@@ -517,6 +521,28 @@ export default function GuardDirectoryPage() {
                       locations.cities,
                       "All Cities"
                     )}
+                  </div>
+
+                  <div className="space-y-1.5 w-full">
+                    <Label className="text-xs font-semibold text-slate-700">Status</Label>
+                    <Select
+                      value={accountStatusFilter}
+                      onValueChange={(val: "all" | "active" | "inactive" | "blocked" | "archived") => {
+                        setAccountStatusFilter(val);
+                        setCurrentPage(1);
+                      }}
+                    >
+                      <SelectTrigger className="w-full h-10 bg-white border-slate-200 rounded-lg text-xs font-medium text-slate-700 cursor-pointer">
+                        <SelectValue placeholder="Active" />
+                      </SelectTrigger>
+                      <SelectContent className="bg-white border-slate-200 shadow-xl text-xs z-[200]">
+                        <SelectItem value="all" className="cursor-pointer text-xs">All</SelectItem>
+                        <SelectItem value="active" className="cursor-pointer text-xs">Active</SelectItem>
+                        <SelectItem value="inactive" className="cursor-pointer text-xs">Inactive</SelectItem>
+                        <SelectItem value="blocked" className="cursor-pointer text-xs">Blocked</SelectItem>
+                        <SelectItem value="archived" className="cursor-pointer text-xs">Archived</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                 </div>
               </div>

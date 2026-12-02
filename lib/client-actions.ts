@@ -503,10 +503,9 @@ export interface FetchGuardsByLocationParams {
 export async function clientFetchGuardsNewAction(params: FetchGuardsByLocationParams = {}): Promise<FetchResponse<any>> {
   const query = new URLSearchParams();
 
-  const accountStatus =
-    params.account_status && params.account_status.toLowerCase() !== "all"
-      ? params.account_status
-      : "active";
+  const accountStatus = params.account_status
+    ? params.account_status.toLowerCase()
+    : "active";
   query.append("account_status", accountStatus);
 
   if (params.page !== null) {
