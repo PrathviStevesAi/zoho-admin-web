@@ -76,6 +76,7 @@ export function SelectGuardsDialog({ isOpen, onClose, onConfirm, initialSelected
     service: "All",
     level: "All",
     provider: "all",
+    account_status: "active",
   });
   const [locations, setLocations] = useState<{ countries: string[], states: string[], cities: string[] }>({
     countries: [],
@@ -110,7 +111,8 @@ export function SelectGuardsDialog({ isOpen, onClose, onConfirm, initialSelected
     (userFilters.city && userFilters.city !== "All City") ||
     (userFilters.service && userFilters.service !== "All") ||
     (userFilters.level && userFilters.level !== "All") ||
-    (userFilters.provider && userFilters.provider !== "all");
+    (userFilters.provider && userFilters.provider !== "all") ||
+    (userFilters.account_status && userFilters.account_status !== "active");
 
   useEffect(() => {
     if (!isOpen) {
@@ -122,6 +124,7 @@ export function SelectGuardsDialog({ isOpen, onClose, onConfirm, initialSelected
         service: "All",
         level: "All",
         provider: "all",
+        account_status: "active",
       });
       setShowMobileFilters(false);
       setTotalGuards(0);
@@ -151,7 +154,7 @@ export function SelectGuardsDialog({ isOpen, onClose, onConfirm, initialSelected
       const loadGuards = async () => {
         setIsLoadingGuards(true);
         const params: FetchGuardsByLocationParams = {
-          account_status: "active",
+          account_status: userFilters.account_status || "active",
           page: isFilterActive ? null : 1
         };
 
@@ -210,7 +213,7 @@ export function SelectGuardsDialog({ isOpen, onClose, onConfirm, initialSelected
         <div className="p-4 space-y-3 flex-1 flex flex-col min-h-0 overflow-hidden bg-slate-50/10">
           <div className="space-y-2.5 shrink-0">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end">
-              <div className="space-y-1 md:col-span-6 lg:col-span-6 w-full">
+              <div className="space-y-1 md:col-span-3 lg:col-span-3 w-full">
                 <Label className="text-[12px] font-semibold text-slate-700">Search</Label>
                 <div className="relative w-full">
                   <Input
@@ -247,23 +250,44 @@ export function SelectGuardsDialog({ isOpen, onClose, onConfirm, initialSelected
                 />
               </div>
 
+              <div className="space-y-1 md:col-span-3 lg:col-span-3 w-full">
+                <Label className="text-[12px] font-semibold text-slate-700">Service</Label>
+                <Select
+                  value={userFilters.service}
+                  onValueChange={(val) => {
+                    setUserFilters(prev => ({ ...prev, service: val }));
+                  }}
+                >
+                  <SelectTrigger className="w-full !h-10 bg-white border-slate-200 focus:ring-[#0064cb]/10 focus:border-[#0064cb] rounded-lg cursor-pointer text-xs">
+                    <SelectValue placeholder="All" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white border-slate-200 shadow-xl z-[200] text-xs">
+                    <SelectItem value="All" className="cursor-pointer text-xs">All</SelectItem>
+                    <SelectItem value="both" className="cursor-pointer text-xs">Both</SelectItem>
+                    <SelectItem value="armed" className="cursor-pointer text-xs">Armed</SelectItem>
+                    <SelectItem value="unarmed" className="cursor-pointer text-xs">Unarmed</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
               <div className="flex gap-2 items-end md:col-span-3 lg:col-span-3 w-full">
                 <div className="space-y-1 flex-1 w-full">
-                  <Label className="text-[12px] font-semibold text-slate-700">Service</Label>
+                  <Label className="text-[12px] font-semibold text-slate-700">Status</Label>
                   <Select
-                    value={userFilters.service}
+                    value={userFilters.account_status}
                     onValueChange={(val) => {
-                      setUserFilters(prev => ({ ...prev, service: val }));
+                      setUserFilters(prev => ({ ...prev, account_status: val }));
                     }}
                   >
                     <SelectTrigger className="w-full !h-10 bg-white border-slate-200 focus:ring-[#0064cb]/10 focus:border-[#0064cb] rounded-lg cursor-pointer text-xs">
-                      <SelectValue placeholder="All" />
+                      <SelectValue placeholder="Active" />
                     </SelectTrigger>
                     <SelectContent className="bg-white border-slate-200 shadow-xl z-[200] text-xs">
-                      <SelectItem value="All" className="cursor-pointer text-xs">All</SelectItem>
-                      <SelectItem value="both" className="cursor-pointer text-xs">Both</SelectItem>
-                      <SelectItem value="armed" className="cursor-pointer text-xs">Armed</SelectItem>
-                      <SelectItem value="unarmed" className="cursor-pointer text-xs">Unarmed</SelectItem>
+                      <SelectItem value="all" className="cursor-pointer text-xs">All</SelectItem>
+                      <SelectItem value="active" className="cursor-pointer text-xs">Active</SelectItem>
+                      <SelectItem value="inactive" className="cursor-pointer text-xs">Inactive</SelectItem>
+                      <SelectItem value="blocked" className="cursor-pointer text-xs">Blocked</SelectItem>
+                      <SelectItem value="archived" className="cursor-pointer text-xs">Archived</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -359,6 +383,7 @@ export function SelectGuardsDialog({ isOpen, onClose, onConfirm, initialSelected
                   </SelectContent>
                 </Select>
               </div>
+
             </div>
           </div>
 
@@ -414,6 +439,7 @@ export function SelectGuardsDialog({ isOpen, onClose, onConfirm, initialSelected
                       <Info className="w-3.5 h-3.5 text-slate-400" />
                     </div>
                   </TableHead>
+                  <TableHead className="text-[11px] font-bold text-slate-700 uppercase tracking-wider py-2.5 px-4 border-r border-slate-100 text-center">STATUS</TableHead>
                   <TableHead className="text-[11px] font-bold text-slate-700 uppercase tracking-wider py-2.5 px-4 border-r border-slate-100 text-center">ARMED</TableHead>
                   <TableHead className="text-[11px] font-bold text-slate-700 uppercase tracking-wider py-2.5 px-4 border-r border-slate-100 text-center">UNARMED</TableHead>
                   <TableHead className="text-[11px] font-bold text-slate-700 uppercase tracking-wider py-2.5 px-4">ADDRESS</TableHead>
@@ -443,6 +469,9 @@ export function SelectGuardsDialog({ isOpen, onClose, onConfirm, initialSelected
                       </TableCell>
                       <TableCell className="py-3.5 px-4 border-r border-slate-100">
                         <Skeleton className="h-4 w-16 rounded" />
+                      </TableCell>
+                      <TableCell className="py-3.5 px-4 border-r border-slate-100 text-center">
+                        <Skeleton className="h-5 w-16 rounded-full mx-auto" />
                       </TableCell>
                       <TableCell className="py-3.5 px-4 border-r border-slate-100 text-center">
                         <Skeleton className="h-4 w-8 rounded mx-auto" />
@@ -509,6 +538,25 @@ export function SelectGuardsDialog({ isOpen, onClose, onConfirm, initialSelected
                           )}
                         </div>
                       </TableCell>
+                      <TableCell className="py-2.5 px-4 border-r border-slate-200/80 text-center">
+                        {(() => {
+                          const s = String(guard.account_status || "").toLowerCase();
+                          if (!s) return <span className="text-slate-400 text-xs font-medium">---</span>;
+                          const badgeStyle =
+                            s === "active"
+                              ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                              : s === "inactive"
+                                ? "bg-amber-50 text-amber-700 border-amber-200"
+                                : s === "blocked"
+                                  ? "bg-red-50 text-red-700 border-red-200"
+                                  : "bg-slate-100 text-slate-600 border-slate-200";
+                          return (
+                            <span className={cn("inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border capitalize", badgeStyle)}>
+                              {s}
+                            </span>
+                          );
+                        })()}
+                      </TableCell>
                       <TableCell className="text-[13px] text-slate-700 py-2.5 px-4 border-r border-slate-200/80 text-center font-medium">
                         {guard.armed ? "Yes" : "No"}
                       </TableCell>
@@ -522,7 +570,7 @@ export function SelectGuardsDialog({ isOpen, onClose, onConfirm, initialSelected
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={10} className="py-8 text-center text-slate-700">No guards found</TableCell>
+                    <TableCell colSpan={11} className="py-8 text-center text-slate-700">No guards found</TableCell>
                   </TableRow>
                 )}
               </TableBody>
