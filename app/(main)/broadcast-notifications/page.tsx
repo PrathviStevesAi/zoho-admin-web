@@ -19,6 +19,11 @@ import {
   Calculator,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import {
@@ -106,6 +111,12 @@ export default function BroadcastNotificationsPage() {
   const [isEstimating, setIsEstimating] = useState(false);
   const [isEstimateReady, setIsEstimateReady] = useState(true);
   const [balanceRefreshTrigger, setBalanceRefreshTrigger] = useState(0);
+  const [twilioBalanceError, setTwilioBalanceError] = useState<string | null>(null);
+  const [isSuspendedWarningOpen, setIsSuspendedWarningOpen] = useState(false);
+  const [pendingSelectedGuardIds, setPendingSelectedGuardIds] = useState<string[] | null>(null);
+  const isTwilioSuspended = Boolean(
+    twilioBalanceError && twilioBalanceError.toLowerCase().includes("suspended")
+  );
   const isOverLimit = message.length > 1000;
 
   useEffect(() => {
@@ -278,7 +289,7 @@ export default function BroadcastNotificationsPage() {
             </div>
           </div>
 
-          <SmsBalanceCard refreshTrigger={balanceRefreshTrigger} />
+          <SmsBalanceCard refreshTrigger={balanceRefreshTrigger} onErrorChange={setTwilioBalanceError} />
         </div>
       </div>
 
@@ -726,9 +737,67 @@ export default function BroadcastNotificationsPage() {
           isOpen={isSelectGuardsDialogOpen}
           onClose={() => setIsSelectGuardsDialogOpen(false)}
           initialSelectedIds={selectedGuardIds}
-          onConfirm={(ids) => setSelectedGuardIds(ids)}
+          onConfirm={(ids) => {
+            if (isTwilioSuspended && ids.length > 0) {
+              setPendingSelectedGuardIds(ids);
+              setIsSuspendedWarningOpen(true);
+            } else {
+              setSelectedGuardIds(ids);
+            }
+          }}
         />
       )}
+
+      <Dialog
+        open={isSuspendedWarningOpen}
+        onOpenChange={(open) => {
+          if (!open) {
+            setIsSuspendedWarningOpen(false);
+            setPendingSelectedGuardIds(null);
+          }
+        }}
+      >
+        <DialogContent className="max-w-md p-6 bg-white border-0 shadow-2xl rounded-2xl flex flex-col items-center text-center gap-4">
+          <DialogTitle className="sr-only">Warning</DialogTitle>
+          <div className="w-16 h-16 rounded-full border-2 border-orange-500 flex items-center justify-center">
+            <AlertCircle className="w-8 h-8 text-orange-500" strokeWidth={2} />
+          </div>
+          <h2 className="text-xl font-bold text-slate-900">Warning</h2>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            Your Twilio account status is currently{" "}
+            <strong className="text-red-600">Suspended</strong> (due
+            to insufficient balance or a billing issue). SMS blast notifications
+            cannot be delivered until credits are added and the account is
+            reactivated, though In-App notifications will still work.
+          </p>
+          <div className="flex w-full gap-3 mt-2">
+            <Button
+              type="button"
+              variant="outline"
+              className="flex-1 h-11 border-slate-200 text-slate-700 hover:bg-slate-50 rounded-lg font-bold transition-all cursor-pointer"
+              onClick={() => {
+                setIsSuspendedWarningOpen(false);
+                setPendingSelectedGuardIds(null);
+              }}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              className="flex-1 h-11 bg-orange-500 hover:bg-orange-600 text-white rounded-lg font-bold shadow-lg shadow-orange-500/20 transition-all cursor-pointer"
+              onClick={() => {
+                if (pendingSelectedGuardIds) {
+                  setSelectedGuardIds(pendingSelectedGuardIds);
+                }
+                setPendingSelectedGuardIds(null);
+                setIsSuspendedWarningOpen(false);
+              }}
+            >
+              Continue Anyway
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -288,7 +288,6 @@ export function NewAssignGuardPanel({ onSelect, onClose, assigningGuardId, isRea
                 <SelectContent className="bg-white border-slate-200 shadow-xl z-[200]">
                   <SelectItem value="all" className="cursor-pointer">All</SelectItem>
                   <SelectItem value="active" className="cursor-pointer">Active</SelectItem>
-                  <SelectItem value="inactive" className="cursor-pointer">Inactive</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -367,7 +366,6 @@ export function NewAssignGuardPanel({ onSelect, onClose, assigningGuardId, isRea
                 <SelectContent className="bg-white border-slate-200 shadow-xl z-[200]">
                   <SelectItem value="all" className="cursor-pointer">All</SelectItem>
                   <SelectItem value="active" className="cursor-pointer">Active</SelectItem>
-                  <SelectItem value="inactive" className="cursor-pointer">Inactive</SelectItem>
                 </SelectContent>
               </Select>
             </div>

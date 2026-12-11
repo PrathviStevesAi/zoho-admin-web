@@ -14,9 +14,10 @@ const TWILIO_BILLING_URL =
 
 interface SmsBalanceCardProps {
   refreshTrigger?: number;
+  onErrorChange?: (error: string | null) => void;
 }
 
-export function SmsBalanceCard({ refreshTrigger }: SmsBalanceCardProps) {
+export function SmsBalanceCard({ refreshTrigger, onErrorChange }: SmsBalanceCardProps) {
   const [balanceData, setBalanceData] = useState<TwilioBalanceData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -24,19 +25,25 @@ export function SmsBalanceCard({ refreshTrigger }: SmsBalanceCardProps) {
   const fetchBalance = useCallback(async () => {
     setIsLoading(true);
     setError(null);
+    onErrorChange?.(null);
     try {
       const res = await getTwilioBalanceAction();
       if (res.success && res.data) {
         setBalanceData(res.data);
+        onErrorChange?.(null);
       } else {
-        setError(res.error || "Failed to load balance");
+        const errMsg = res.error || "Failed to load balance";
+        setError(errMsg);
+        onErrorChange?.(errMsg);
       }
     } catch (err: any) {
-      setError(err?.message || "Failed to load balance");
+      const errMsg = err?.message || "Failed to load balance";
+      setError(errMsg);
+      onErrorChange?.(errMsg);
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [onErrorChange]);
 
   useEffect(() => {
     fetchBalance();
@@ -75,8 +82,8 @@ export function SmsBalanceCard({ refreshTrigger }: SmsBalanceCardProps) {
               <div className="h-5 w-24 bg-slate-200 animate-pulse rounded my-0.5" />
             ) : error ? (
               <div className="flex items-center gap-1.5">
-                <span className="text-xs text-red-500 font-medium">
-                  Unavailable
+                <span className="text-xs text-red-500 font-medium max-w-[200px] truncate" title={error}>
+                  {error}
                 </span>
                 <button
                   type="button"

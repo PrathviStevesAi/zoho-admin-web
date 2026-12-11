@@ -94,7 +94,7 @@ export default function GuardDirectoryPage() {
   const [serviceFilter, setServiceFilter] = useState("all");
   const [guardLevelFilter, setGuardLevelFilter] = useState("all");
   const [appDownloadedFilter, setAppDownloadedFilter] = useState("all");
-  const [accountStatusFilter, setAccountStatusFilter] = useState<"all" | "active" | "inactive" | "blocked" | "archived">("active");
+  const [accountStatusFilter, setAccountStatusFilter] = useState<"all" | "active" | "blocked" | "archived">("active");
   const [selectedCountry, setSelectedCountry] = useState("all");
   const [selectedState, setSelectedState] = useState("all");
   const [selectedCity, setSelectedCity] = useState("all");
@@ -527,7 +527,7 @@ export default function GuardDirectoryPage() {
                     <Label className="text-xs font-semibold text-slate-700">Status</Label>
                     <Select
                       value={accountStatusFilter}
-                      onValueChange={(val: "all" | "active" | "inactive" | "blocked" | "archived") => {
+                      onValueChange={(val: "all" | "active" | "blocked" | "archived") => {
                         setAccountStatusFilter(val);
                         setCurrentPage(1);
                       }}
@@ -538,7 +538,6 @@ export default function GuardDirectoryPage() {
                       <SelectContent className="bg-white border-slate-200 shadow-xl text-xs z-[200]">
                         <SelectItem value="all" className="cursor-pointer text-xs">All</SelectItem>
                         <SelectItem value="active" className="cursor-pointer text-xs">Active</SelectItem>
-                        <SelectItem value="inactive" className="cursor-pointer text-xs">Inactive</SelectItem>
                         <SelectItem value="blocked" className="cursor-pointer text-xs">Blocked</SelectItem>
                         <SelectItem value="archived" className="cursor-pointer text-xs">Archived</SelectItem>
                       </SelectContent>

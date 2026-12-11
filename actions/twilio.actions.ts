@@ -1,6 +1,6 @@
 "use server";
 
-import { apiFetch } from "@/lib/api";
+import { auth } from "@/lib/auth";
 
 export interface TwilioBalanceData {
   balance: string;
@@ -15,8 +15,36 @@ export interface TwilioBalanceResponse {
 
 export async function getTwilioBalanceAction(): Promise<TwilioBalanceResponse> {
   try {
-    const res = await apiFetch<any>(`/api/v1/twilio/balance`);
-    console.log("[getTwilioBalanceAction] Response:", res);
+    const session = (await auth()) as any;
+    const token = session?.accessToken;
+
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/api/v1/twilio/balance`,
+      {
+        cache: "no-store",
+        headers: {
+          "Content-Type": "application/json",
+          "ngrok-skip-browser-warning": "true",
+          ...(token && { Authorization: `Bearer ${token}` }),
+        },
+      }
+    );
+
+    const res = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      const errorMsg =
+        res?.detail?.message ||
+        res?.detail?.error ||
+        res?.error ||
+        res?.message ||
+        "Failed to load Twilio balance";
+
+      return {
+        success: false,
+        error: errorMsg,
+      };
+    }
 
     if (res?.data) {
       return {
@@ -40,13 +68,18 @@ export async function getTwilioBalanceAction(): Promise<TwilioBalanceResponse> {
 
     return {
       success: false,
-      error: res?.error || res?.message || "Failed to load Twilio balance",
+      error:
+        res?.detail?.message ||
+        res?.detail?.error ||
+        res?.error ||
+        res?.message ||
+        "Failed to load Twilio balance",
     };
   } catch (error: any) {
     console.error("Error fetching Twilio balance:", error);
     return {
       success: false,
-      error: error.message || "Failed to load Twilio balance",
+      error: error?.message || "Failed to load Twilio balance",
     };
   }
 }

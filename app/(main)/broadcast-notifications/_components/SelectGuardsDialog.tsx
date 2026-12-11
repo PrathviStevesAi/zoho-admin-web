@@ -285,7 +285,6 @@ export function SelectGuardsDialog({ isOpen, onClose, onConfirm, initialSelected
                     <SelectContent className="bg-white border-slate-200 shadow-xl z-[200] text-xs">
                       <SelectItem value="all" className="cursor-pointer text-xs">All</SelectItem>
                       <SelectItem value="active" className="cursor-pointer text-xs">Active</SelectItem>
-                      <SelectItem value="inactive" className="cursor-pointer text-xs">Inactive</SelectItem>
                       <SelectItem value="blocked" className="cursor-pointer text-xs">Blocked</SelectItem>
                       <SelectItem value="archived" className="cursor-pointer text-xs">Archived</SelectItem>
                     </SelectContent>
