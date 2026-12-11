@@ -145,7 +145,6 @@ export function ShiftDashboard({ shiftId, notificationId }: ShiftDashboardProps)
     const hasLead = Boolean(currentShift?.lead_guard && (currentShift.lead_guard.guard_id || currentShift.lead_guard.first_name || Object.keys(currentShift.lead_guard).length > 0));
     const hasStandby = Boolean(currentShift?.standby_guard && (currentShift.standby_guard.guard_id || currentShift.standby_guard.first_name || Object.keys(currentShift.standby_guard).length > 0));
 
-    // If neither lead guard nor standby guard is assigned, do not call the GET comments API
     if (!hasLead && !hasStandby) {
       setComments([]);
       if (!silent) setIsCommentsLoading(false);
@@ -155,7 +154,6 @@ export function ShiftDashboard({ shiftId, notificationId }: ShiftDashboardProps)
     const recipient = targetRecipient || commentsRecipientRef.current;
     const guardParam = recipient === "lead" ? "lead_guard" : "standby_guard";
 
-    // If the selected guard role is not assigned, empty the comments without fetching
     if ((recipient === "lead" && !hasLead) || (recipient === "standby" && !hasStandby)) {
       setComments([]);
       if (!silent) setIsCommentsLoading(false);
@@ -264,72 +262,72 @@ export function ShiftDashboard({ shiftId, notificationId }: ShiftDashboardProps)
         return;
       }
 
-        ws.onopen = () => {
-          console.log("[WebSocket] Connection established successfully!");
-        };
+      ws.onopen = () => {
+        console.log("[WebSocket] Connection established successfully!");
+      };
 
-        ws.onmessage = (event) => {
-          try {
-            console.log("[WebSocket] Raw message string received:", event.data);
-            const message = JSON.parse(event.data);
-            if (message) {
-              console.log("[WebSocket] Parsed JSON Object:", message);
-              const rawLat = message.latitude !== undefined ? message.latitude : message.data?.latitude;
-              const rawLon = message.longitude !== undefined ? message.longitude : message.data?.longitude;
+      ws.onmessage = (event) => {
+        try {
+          console.log("[WebSocket] Raw message string received:", event.data);
+          const message = JSON.parse(event.data);
+          if (message) {
+            console.log("[WebSocket] Parsed JSON Object:", message);
+            const rawLat = message.latitude !== undefined ? message.latitude : message.data?.latitude;
+            const rawLon = message.longitude !== undefined ? message.longitude : message.data?.longitude;
 
-              const lat = typeof rawLat === "string" ? parseFloat(rawLat) : rawLat;
-              const lon = typeof rawLon === "string" ? parseFloat(rawLon) : rawLon;
+            const lat = typeof rawLat === "string" ? parseFloat(rawLat) : rawLat;
+            const lon = typeof rawLon === "string" ? parseFloat(rawLon) : rawLon;
 
-              if (typeof lat === "number" && !isNaN(lat) && typeof lon === "number" && !isNaN(lon)) {
-                console.log(`%c[WebSocket Tracking] Guard Live Coordinates -> Lat: ${lat}, Lon: ${lon}`, "color: #0064cb; font-weight: bold; font-size: 11px;");
-                setTrackingPath((prev) => {
-                  if (prev.length > 0) {
-                    const last = prev[prev.length - 1];
-                    if (last[0] === lat && last[1] === lon) return prev;
-                  }
-                  return [...prev, [lat, lon]];
-                });
-              } else if (Array.isArray(message.path)) {
-                const freshPath = message.path
-                  .map((p: any) => {
-                    const pLat = typeof p.latitude === "string" ? parseFloat(p.latitude) : p.latitude;
-                    const pLon = typeof p.longitude === "string" ? parseFloat(p.longitude) : p.longitude;
-                    return [pLat, pLon];
-                  })
-                  .filter((p: any) => !isNaN(p[0]) && !isNaN(p[1]));
-                console.log("%c[WebSocket Tracking] Full Coordinates Path Array Loaded:", "color: #10b981; font-weight: bold;", freshPath);
-                setTrackingPath(freshPath);
-              } else if (message.data && Array.isArray(message.data.path)) {
-                const freshPath = message.data.path
-                  .map((p: any) => {
-                    const pLat = typeof p.latitude === "string" ? parseFloat(p.latitude) : p.latitude;
-                    const pLon = typeof p.longitude === "string" ? parseFloat(p.longitude) : p.longitude;
-                    return [pLat, pLon];
-                  })
-                  .filter((p: any) => !isNaN(p[0]) && !isNaN(p[1]));
-                console.log("%c[WebSocket Tracking] Full Coordinates Path Array Loaded (from data nested):", "color: #10b981; font-weight: bold;", freshPath);
-                setTrackingPath(freshPath);
-              }
+            if (typeof lat === "number" && !isNaN(lat) && typeof lon === "number" && !isNaN(lon)) {
+              console.log(`%c[WebSocket Tracking] Guard Live Coordinates -> Lat: ${lat}, Lon: ${lon}`, "color: #0064cb; font-weight: bold; font-size: 11px;");
+              setTrackingPath((prev) => {
+                if (prev.length > 0) {
+                  const last = prev[prev.length - 1];
+                  if (last[0] === lat && last[1] === lon) return prev;
+                }
+                return [...prev, [lat, lon]];
+              });
+            } else if (Array.isArray(message.path)) {
+              const freshPath = message.path
+                .map((p: any) => {
+                  const pLat = typeof p.latitude === "string" ? parseFloat(p.latitude) : p.latitude;
+                  const pLon = typeof p.longitude === "string" ? parseFloat(p.longitude) : p.longitude;
+                  return [pLat, pLon];
+                })
+                .filter((p: any) => !isNaN(p[0]) && !isNaN(p[1]));
+              console.log("%c[WebSocket Tracking] Full Coordinates Path Array Loaded:", "color: #10b981; font-weight: bold;", freshPath);
+              setTrackingPath(freshPath);
+            } else if (message.data && Array.isArray(message.data.path)) {
+              const freshPath = message.data.path
+                .map((p: any) => {
+                  const pLat = typeof p.latitude === "string" ? parseFloat(p.latitude) : p.latitude;
+                  const pLon = typeof p.longitude === "string" ? parseFloat(p.longitude) : p.longitude;
+                  return [pLat, pLon];
+                })
+                .filter((p: any) => !isNaN(p[0]) && !isNaN(p[1]));
+              console.log("%c[WebSocket Tracking] Full Coordinates Path Array Loaded (from data nested):", "color: #10b981; font-weight: bold;", freshPath);
+              setTrackingPath(freshPath);
             }
-          } catch (err) {
-            console.error("[WebSocket] Failed to parse message:", err);
           }
-        };
+        } catch (err) {
+          console.error("[WebSocket] Failed to parse message:", err);
+        }
+      };
 
-        ws.onerror = (error) => {
-          console.warn("[WebSocket] Connection error:", error);
-        };
+      ws.onerror = (error) => {
+        console.warn("[WebSocket] Connection error:", error);
+      };
 
-        ws.onclose = (event) => {
-          console.log("[WebSocket] Connection closed:", event.reason, "Code:", event.code);
-        };
+      ws.onclose = (event) => {
+        console.log("[WebSocket] Connection closed:", event.reason, "Code:", event.code);
+      };
 
-        return () => {
-          if (ws && ws.readyState === WebSocket.OPEN) {
-            ws.close();
-          }
-        };
-      }
+      return () => {
+        if (ws && ws.readyState === WebSocket.OPEN) {
+          ws.close();
+        }
+      };
+    }
   }, [currentTrackingShiftId, trackingGuardId]);
 
   useEffect(() => {
@@ -361,11 +359,8 @@ export function ShiftDashboard({ shiftId, notificationId }: ShiftDashboardProps)
 
           if (parsed && typeof parsed === "object") {
             const commentData = ["new_comment", "create_comment", "comment_created"].includes(parsed.event) ? parsed.data : parsed;
-
-            // If the received data looks like a comment object, append it directly
             if (commentData && (commentData.id || commentData.user_message || commentData.attach_file_url)) {
               const uniqueId = commentData.id || commentData.comment_id || commentData._id || `ws-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
-
               const currentShift = shiftRef.current;
               const userRole = (commentData.user_role || commentData.sender_role || commentData.role || "").toLowerCase();
               const isFromGuard = userRole === "guard" || Boolean(commentData.guard) || Boolean(commentData.guard_id);
@@ -382,7 +377,6 @@ export function ShiftDashboard({ shiftId, notificationId }: ShiftDashboardProps)
                 }
               }
 
-              // Reset last submitted recipient ref after receiving
               lastSubmittedRecipientRef.current = null;
 
               const normalizedComment = {
@@ -392,10 +386,7 @@ export function ShiftDashboard({ shiftId, notificationId }: ShiftDashboardProps)
               };
 
               setComments((prev) => {
-                // If comment with this id already exists, don't duplicate
                 if (prev.some((c) => c.id === uniqueId)) return prev;
-
-                // Match and replace any optimistic temp comment
                 const tempIndex = prev.findIndex((c) => {
                   if (typeof c.id !== "string" || !c.id.startsWith("temp-")) return false;
                   const msg1 = (c.user_message || "").trim();
@@ -411,14 +402,12 @@ export function ShiftDashboard({ shiftId, notificationId }: ShiftDashboardProps)
                     try {
                       URL.revokeObjectURL(prev[tempIndex].attach_file_url);
                     } catch {
-                      // ignore revoke errors
                     }
                   }
                   next[tempIndex] = normalizedComment;
                   return next;
                 }
 
-                // If same message content and created_at already exists, don't duplicate
                 const normMsg = (normalizedComment.user_message || "").trim();
                 if (
                   normalizedComment.created_at &&
