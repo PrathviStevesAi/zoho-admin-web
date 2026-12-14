@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams, usePathname } from "next/navigation";
-import { FileText, ClipboardCheck, Activity, CheckCircle2 } from "lucide-react";
+import { FileText, ClipboardCheck, Activity, CheckCircle2, LucideIcon } from "lucide-react";
 import { DispatchSummary } from "./_components/dispatch-summary";
 import { CancelledInvoices } from "./_components/cancelled-invoices";
 import { CancelledShifts } from "./_components/cancelled-shifts";
@@ -20,6 +20,31 @@ interface DashboardViewProps {
     approved: React.ReactNode;
     notapproved: React.ReactNode;
     completeinvoice: React.ReactNode;
+}
+
+function SectionHeader({
+    icon: Icon,
+    title,
+    className = "mb-6",
+}: {
+    icon: LucideIcon;
+    title: string;
+    className?: string;
+}) {
+    return (
+        <div className={`flex items-center justify-center gap-3 sm:gap-4 ${className}`}>
+            <div className="h-[1.5px] flex-1 max-w-[100px] sm:max-w-[180px] bg-gradient-to-r from-transparent via-[#0064cb]/40 to-[#0064cb]" />
+            <div className="flex items-center gap-2.5 shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-[#0064cb] text-white flex items-center justify-center shadow-sm shadow-blue-200">
+                    <Icon className="w-4 h-4" />
+                </div>
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                    {title}
+                </h2>
+            </div>
+            <div className="h-[1.5px] flex-1 max-w-[100px] sm:max-w-[180px] bg-gradient-to-l from-transparent via-[#0064cb]/40 to-[#0064cb]" />
+        </div>
+    );
 }
 
 export function DashboardView({
@@ -47,42 +72,16 @@ export function DashboardView({
             {currentView !== "guard-management" && <DispatchSummary />}
             {currentView === "guard-management" ? (
                 <div className="space-y-10 transition-all duration-300">
-                    {/* Invoice Section */}
                     <div>
-                        <div className="flex items-center justify-center gap-3 sm:gap-4 mb-6 mt-1">
-                            <div className="h-[1.5px] flex-1 max-w-[100px] sm:max-w-[180px] bg-gradient-to-r from-transparent via-[#0064cb]/40 to-[#0064cb]" />
-                            <div className="flex items-center gap-2.5 shrink-0">
-                                <div className="w-8 h-8 rounded-lg bg-[#0064cb] text-white flex items-center justify-center shadow-sm shadow-blue-200">
-                                    <FileText className="w-4 h-4" />
-                                </div>
-                                <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                                    Invoice
-                                </h2>
-                            </div>
-                            <div className="h-[1.5px] flex-1 max-w-[100px] sm:max-w-[180px] bg-gradient-to-l from-transparent via-[#0064cb]/40 to-[#0064cb]" />
-                        </div>
-
+                        <SectionHeader icon={FileText} title="Invoice" className="mb-6 mt-1" />
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                             <div key="invoice">{invoice}</div>
                             <div key="created">{created}</div>
                         </div>
                     </div>
 
-                    {/* Shift Confirmation Section */}
                     <div>
-                        <div className="flex items-center justify-center gap-3 sm:gap-4 mb-6">
-                            <div className="h-[1.5px] flex-1 max-w-[100px] sm:max-w-[180px] bg-gradient-to-r from-transparent via-[#0064cb]/40 to-[#0064cb]" />
-                            <div className="flex items-center gap-2.5 shrink-0">
-                                <div className="w-8 h-8 rounded-lg bg-[#0064cb] text-white flex items-center justify-center shadow-sm shadow-blue-200">
-                                    <ClipboardCheck className="w-4 h-4" />
-                                </div>
-                                <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                                    Shift Confirmation
-                                </h2>
-                            </div>
-                            <div className="h-[1.5px] flex-1 max-w-[100px] sm:max-w-[180px] bg-gradient-to-l from-transparent via-[#0064cb]/40 to-[#0064cb]" />
-                        </div>
-
+                        <SectionHeader icon={ClipboardCheck} title="Shift Confirmation" />
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                             <div key="planned">{planned}</div>
                             <div key="accepted">{accepted}</div>
@@ -90,21 +89,8 @@ export function DashboardView({
                         </div>
                     </div>
 
-                    {/* Active Shifts Section */}
                     <div>
-                        <div className="flex items-center justify-center gap-3 sm:gap-4 mb-6">
-                            <div className="h-[1.5px] flex-1 max-w-[100px] sm:max-w-[180px] bg-gradient-to-r from-transparent via-[#0064cb]/40 to-[#0064cb]" />
-                            <div className="flex items-center gap-2.5 shrink-0">
-                                <div className="w-8 h-8 rounded-lg bg-[#0064cb] text-white flex items-center justify-center shadow-sm shadow-blue-200">
-                                    <Activity className="w-4 h-4" />
-                                </div>
-                                <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                                    Active Shifts
-                                </h2>
-                            </div>
-                            <div className="h-[1.5px] flex-1 max-w-[100px] sm:max-w-[180px] bg-gradient-to-l from-transparent via-[#0064cb]/40 to-[#0064cb]" />
-                        </div>
-
+                        <SectionHeader icon={Activity} title="Active Shifts" />
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                             <div key="arrival">{arrival}</div>
                             <div key="precheck">{precheck}</div>
@@ -112,21 +98,8 @@ export function DashboardView({
                         </div>
                     </div>
 
-                    {/* Complete Shifts Section */}
                     <div>
-                        <div className="flex items-center justify-center gap-3 sm:gap-4 mb-6">
-                            <div className="h-[1.5px] flex-1 max-w-[100px] sm:max-w-[180px] bg-gradient-to-r from-transparent via-[#0064cb]/40 to-[#0064cb]" />
-                            <div className="flex items-center gap-2.5 shrink-0">
-                                <div className="w-8 h-8 rounded-lg bg-[#0064cb] text-white flex items-center justify-center shadow-sm shadow-blue-200">
-                                    <CheckCircle2 className="w-4 h-4" />
-                                </div>
-                                <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                                    Complete Shifts
-                                </h2>
-                            </div>
-                            <div className="h-[1.5px] flex-1 max-w-[100px] sm:max-w-[180px] bg-gradient-to-l from-transparent via-[#0064cb]/40 to-[#0064cb]" />
-                        </div>
-
+                        <SectionHeader icon={CheckCircle2} title="Complete Shifts" />
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                             <div key="finished">{finished}</div>
                             <div key="notapproved">{notapproved}</div>

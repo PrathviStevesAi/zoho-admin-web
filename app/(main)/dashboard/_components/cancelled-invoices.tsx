@@ -83,7 +83,7 @@ export function CancelledInvoices() {
       </CardHeader>
 
       <CardContent className="p-0 flex-1 flex flex-col min-h-0">
-        {(isPending && !displayedData.length) || isDashboardPending ? (
+        {isPending || isDashboardPending ? (
           Array.from({ length: 5 }).map((_, i) => (
             <GenericRowSkeleton
               key={i}

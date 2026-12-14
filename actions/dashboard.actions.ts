@@ -1517,3 +1517,11 @@ export async function fetchGuardReviewsSummaryAction(params?: {
 }
 
 
+
+export async function logDashboardApiUrlAction(view: string, endpoints: string[]) {
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL || "";
+  console.log(`[Dashboard API URLs] view=${view}`);
+  for (const ep of endpoints) {
+    console.log(`  -> ${baseUrl}${ep}`);
+  }
+}
