@@ -515,6 +515,7 @@ export default function ProfilePage() {
                   </span>
                   <span className="hidden sm:inline text-slate-300">•</span>
                   <span className="flex items-center gap-1.5">
+                    <Phone className="w-3.5 h-3.5 text-slate-400" />
                     <img
                       src="https://flagcdn.com/w20/us.png"
                       alt="United States"
@@ -730,6 +731,7 @@ export default function ProfilePage() {
                 </div>
               ) : (
                 <div className="flex items-center gap-2">
+                  <Phone className="w-4 h-4 text-[#0064cb] shrink-0" />
                   <img
                     src="https://flagcdn.com/w20/us.png"
                     alt="United States"
