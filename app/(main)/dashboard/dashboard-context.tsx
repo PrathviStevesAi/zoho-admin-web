@@ -2,7 +2,14 @@
 
 import React, { createContext, useContext, useTransition, useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import { clientFetchOperationDashboardAction, clientFetchDispatchDashboardAction } from "@/lib/client-actions";
+import {
+  clientFetchOperationDashboardAction,
+  clientFetchDispatchDashboardAction,
+  clientFetchAcceptedShiftAction,
+  clientFetchRefusedShiftAction,
+  clientFetchInvoicesAction,
+  clientFetchCancelledShiftAction,
+} from "@/lib/client-actions";
 
 interface DashboardDataCategory {
     data: any[];
@@ -30,6 +37,8 @@ interface DispatchDashboardData {
     shift_accepted?: DashboardDataCategory;
     shift_refused?: DashboardDataCategory;
     complete?: DashboardDataCategory;
+    project_cancelled?: DashboardDataCategory;
+    shift_cancelled?: DashboardDataCategory;
 }
 
 interface DashboardContextType {
@@ -65,22 +74,102 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
     useEffect(() => {
         async function fetchDashboardData() {
             try {
+                const resolveDispatchData = async (dispatchRes: { success: boolean; data?: any }) => {
+                    const baseData: DispatchDashboardData =
+                        dispatchRes.success && dispatchRes.data ? { ...dispatchRes.data } : {};
+
+                    const needsAccepted =
+                        !baseData.shift_accepted?.data || baseData.shift_accepted.data.length === 0;
+                    const needsRefused =
+                        !baseData.shift_refused?.data || baseData.shift_refused.data.length === 0;
+
+                    if (needsAccepted || needsRefused) {
+                        const [acceptedRes, refusedRes] = await Promise.all([
+                            needsAccepted ? clientFetchAcceptedShiftAction(1) : Promise.resolve(null),
+                            needsRefused ? clientFetchRefusedShiftAction(1) : Promise.resolve(null),
+                        ]);
+
+                        if (acceptedRes && acceptedRes.success && Array.isArray(acceptedRes.data)) {
+                            baseData.shift_accepted = {
+                                data: acceptedRes.data,
+                                pagination: acceptedRes.pagination || {
+                                    page: 1,
+                                    limit: 10,
+                                    total: acceptedRes.data.length,
+                                    total_pages: 1,
+                                },
+                            };
+                        }
+                        if (refusedRes && refusedRes.success && Array.isArray(refusedRes.data)) {
+                            baseData.shift_refused = {
+                                data: refusedRes.data,
+                                pagination: refusedRes.pagination || {
+                                    page: 1,
+                                    limit: 10,
+                                    total: refusedRes.data.length,
+                                    total_pages: 1,
+                                },
+                            };
+                        }
+                    }
+
+                    return baseData;
+                };
+
                 if (currentView === "guard-management") {
                     setIsInitialLoading(true);
                     setOperationFailed(false);
-                    const operationRes = await clientFetchOperationDashboardAction();
+                    const [operationRes, dispatchRes] = await Promise.all([
+                        clientFetchOperationDashboardAction(),
+                        clientFetchDispatchDashboardAction(),
+                    ]);
                     if (operationRes.success && operationRes.data) {
                         setOperationData(operationRes.data);
                         setOperationFailed(false);
                     } else {
                         setOperationFailed(true);
                     }
+                    const mergedDispatch = await resolveDispatchData(dispatchRes);
+                    setDispatchData(mergedDispatch);
                 } else if (currentView === "shift-management") {
                     setIsInitialLoading(true);
                     setDispatchFailed(false);
-                    const dispatchRes = await clientFetchDispatchDashboardAction();
-                    if (dispatchRes.success && dispatchRes.data) {
-                        setDispatchData(dispatchRes.data);
+                    const [dispatchRes, cancelledInvRes, cancelledShiftRes] = await Promise.all([
+                        clientFetchDispatchDashboardAction(),
+                        clientFetchInvoicesAction(1, "", "", "", "project_cancelled"),
+                        clientFetchCancelledShiftAction(1),
+                    ]);
+                    const mergedDispatch = await resolveDispatchData(dispatchRes);
+                    if (cancelledInvRes.success && Array.isArray(cancelledInvRes.data)) {
+                        mergedDispatch.project_cancelled = {
+                            data: cancelledInvRes.data,
+                            pagination: cancelledInvRes.pagination || {
+                                page: 1,
+                                limit: 10,
+                                total: cancelledInvRes.data.length,
+                                total_pages: 1,
+                            },
+                        };
+                    }
+                    if (cancelledShiftRes.success && Array.isArray(cancelledShiftRes.data)) {
+                        mergedDispatch.shift_cancelled = {
+                            data: cancelledShiftRes.data,
+                            pagination: cancelledShiftRes.pagination || {
+                                page: 1,
+                                limit: 10,
+                                total: cancelledShiftRes.data.length,
+                                total_pages: 1,
+                            },
+                        };
+                    }
+                    if (
+                        dispatchRes.success ||
+                        mergedDispatch.shift_accepted ||
+                        mergedDispatch.shift_refused ||
+                        mergedDispatch.project_cancelled ||
+                        mergedDispatch.shift_cancelled
+                    ) {
+                        setDispatchData(mergedDispatch);
                         setDispatchFailed(false);
                     } else {
                         setDispatchFailed(true);

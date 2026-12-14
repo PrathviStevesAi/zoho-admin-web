@@ -198,6 +198,30 @@ export async function clientFetchAcceptedShiftAction(
   }
 }
 
+export async function clientFetchCancelledShiftAction(
+  page: number,
+  search: string = "",
+  date_from: string = "",
+  date_to: string = "",
+): Promise<FetchResponse<Record>> {
+  const query = encodeURIComponent(search);
+  let url = `/api/v1/shift/list?status=shift_cancelled&search=${query}`;
+
+  if (!date_from && !date_to) {
+    url += `&page=${page}`;
+  }
+  if (date_from) url += `&date_from=${date_from}`;
+  if (date_to) url += `&date_to=${date_to}`;
+
+  try {
+    const data = await clientApiFetch<BaseApiResponse<Record>>(url);
+    return { success: true, data: data?.data || data, pagination: data.pagination };
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Something went wrong";
+    return { success: false, error: message || "Unknown Error" };
+  }
+}
+
 export async function clientFetchRefusedShiftAction(
   page: number,
   search: string = "",

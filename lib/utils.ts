@@ -27,6 +27,9 @@ export function getStatusBadgeClass(status: string) {
 
     case "REFUSED":
     case "SHIFT_REFUSED":
+    case "CANCELLED":
+    case "PROJECT_CANCELLED":
+    case "SHIFT_CANCELLED":
       return `${base} bg-red-100 text-red-700 border border-red-200`;
 
     case "ABANDON":
@@ -35,6 +38,9 @@ export function getStatusBadgeClass(status: string) {
 
     case "APPROVED":
     case "SHIFT_APPROVED":
+    case "COMPLETE":
+    case "COMPLETED":
+    case "PROJECT_COMPLETE":
       return `${base} bg-green-100 text-green-700 border border-green-200`;
 
     case "NOT_APPROVED":
@@ -48,6 +54,9 @@ export function getStatusBadgeClass(status: string) {
 
 export function formatStatus(status: string) {
   if (!status) return "";
+  if (status.toLowerCase() === "project_cancelled" || status.toLowerCase() === "project cancelled") {
+    return "INVOICE CANCELLED";
+  }
   return status.replace(/_/g, ' ').toUpperCase();
 }
 

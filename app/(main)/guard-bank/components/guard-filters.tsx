@@ -152,7 +152,6 @@ export function GuardFilters({
               <SelectContent>
                 <SelectItem value="all">All</SelectItem>
                 <SelectItem value="active">Active</SelectItem>
-                <SelectItem value="inactive">Inactive</SelectItem>
                 <SelectItem value="blocked">Blocked</SelectItem>
                 <SelectItem value="archived">Archived</SelectItem>
               </SelectContent>

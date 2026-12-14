@@ -30,7 +30,7 @@ export function DashboardHeader() {
     };
 
     return (
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-0 md:mb-10 border-b border-border pb-4 md:pb-8 gap-6">
+        <div className={`flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${currentView === "guard-management" ? "mb-4 md:mb-6 pb-2" : "mb-0 md:mb-10 border-b border-border pb-4 md:pb-8"}`}>
             <div className="space-y-1.5 w-full md:w-auto">
                 <h1 className="text-2xl font-bold text-foreground tracking-tight flex items-center gap-3">
                     {currentView === "guard-management" ? "Operation Dashboard" : "Dispatch View Dashboard"}
