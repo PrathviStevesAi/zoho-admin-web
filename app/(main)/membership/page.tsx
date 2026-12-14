@@ -462,7 +462,7 @@ export default function MembershipPage() {
                 placeholder="Search benefit name, provider..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-10 pl-9 pr-4 bg-slate-50 border-slate-200 rounded-xl focus:ring-[#0064cb]/10 focus:border-[#0064cb] transition-all text-xs font-medium text-slate-800"
+                className="h-10 pl-9 pr-4 bg-slate-50 border-slate-200 rounded-md focus:ring-[#0064cb]/10 focus:border-[#0064cb] transition-all text-xs font-medium text-slate-800"
               />
             </div>
 

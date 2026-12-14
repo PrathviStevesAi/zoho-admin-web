@@ -146,7 +146,7 @@ export function ProviderDirectoryTable({ type }: ProviderDirectoryTableProps) {
       </div>
 
       <div className="w-full">
-        <Card className="border-none shadow-xl rounded-2xl overflow-hidden bg-white min-h-[600px] flex flex-col !gap-0 !py-0">
+        <Card className="border-none shadow-xl rounded-2xl overflow-hidden bg-white flex flex-col !gap-0 !py-0">
           <CardHeader className="p-4 sm:p-6 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600">
