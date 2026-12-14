@@ -36,9 +36,7 @@ export function DashboardHeader() {
                     {currentView === "guard-management" ? "Operation Dashboard" : "Dispatch View Dashboard"}
                 </h1>
                 <p className="text-muted-foreground text-[14px] max-w-2xl font-medium">
-                    {currentView === "guard-management"
-                        ? "Real-time status of current operations and guard deployments."
-                        : "Overview of shift acceptance, approvals, and dispatch status."}
+                    Real-time status of current operations and guard deployments.
                 </p>
             </div>
 
