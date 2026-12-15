@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { FileUpload } from "@/components/ui/file-upload";
 import { ImagePreview } from "./image-preview";
 import { toast } from "sonner";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 interface GuardDocumentsProps {
   guard: any;
@@ -26,6 +27,9 @@ export function GuardDocuments({
   deletingDocs,
   handleDeleteDocument
 }: GuardDocumentsProps) {
+
+  const [resolvedUrls, setResolvedUrls] = React.useState<Record<string, string>>({});
+  const [videoPreviewUrl, setVideoPreviewUrl] = React.useState<string | null>(null);
 
   const getDocumentFilename = (url?: string) => {
     if (!url) return "Document";
@@ -91,7 +95,7 @@ export function GuardDocuments({
     field: string,
     accept: string,
     documentKey: string,
-    previewRenderer: (url: string) => React.ReactNode
+    previewRenderer: (url: string, fileName?: string, onResolvedUrl?: (resolved: string) => void) => React.ReactNode
   ) => {
     const currentUrl = isEditing ? editForm[field] as string : guard[field] as string;
     const isUploaded = !!currentUrl;
@@ -110,7 +114,11 @@ export function GuardDocuments({
 
         <div className="flex-1 flex flex-col justify-center items-center rounded-md overflow-hidden min-h-[160px] w-full relative">
           {isUploaded ? (
-            previewRenderer(previewUrl)
+            previewRenderer(
+              previewUrl,
+              localFileNames[field] || getDocumentFilename(currentUrl),
+              (resolved) => setResolvedUrls((prev) => (prev[field] === resolved ? prev : { ...prev, [field]: resolved }))
+            )
           ) : (
             <div className="text-slate-400 font-medium text-xs flex flex-col items-center gap-2 justify-center w-full h-full border border-dashed border-slate-200 rounded-md bg-slate-50/50 min-h-[160px]">
               <span className="text-xs">No File Uploaded</span>
@@ -160,9 +168,20 @@ export function GuardDocuments({
 
         {!isEditing && isUploaded && (
           <div className="flex items-center gap-3 pt-2 mt-auto w-full">
-            <Button variant="outline" size="sm" asChild className="flex-1 border-slate-200 hover:bg-slate-100 font-semibold text-xs cursor-pointer text-[#0064cb] h-10">
-              <a href={currentUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-1.5"><Eye className="w-4 h-4" /> Preview</a>
-            </Button>
+            {field === "verification_video_url" ? (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setVideoPreviewUrl(currentUrl)}
+                className="flex-1 border-slate-200 hover:bg-slate-100 font-semibold text-xs cursor-pointer text-[#0064cb] h-10 flex items-center justify-center gap-1.5"
+              >
+                <Eye className="w-4 h-4" /> Preview
+              </Button>
+            ) : (
+              <Button variant="outline" size="sm" asChild className="flex-1 border-slate-200 hover:bg-slate-100 font-semibold text-xs cursor-pointer text-[#0064cb] h-10">
+                <a href={resolvedUrls[field] || currentUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-1.5"><Eye className="w-4 h-4" /> Preview</a>
+              </Button>
+            )}
             <Button
               variant="outline"
               size="sm"
@@ -185,10 +204,10 @@ export function GuardDocuments({
           <h3 className="font-bold text-slate-800 text-[14px]">Uploaded Credentials Images</h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-          {renderDocumentCard("Driver License", "driver_license_url", "image/*", "driver-license", (url) => <ImagePreview url={url} alt="Driver License" />)}
-          {renderDocumentCard("Security License", "security_guard_license_url", "image/*", "security-guard-license", (url) => <ImagePreview url={url} alt="Security License" />)}
-          {renderDocumentCard("Headshot Image", "headshot_image_url", "image/*", "headshot-image", (url) => <ImagePreview url={url} alt="Headshot Image" />)}
-          {renderDocumentCard("Firewatch Certificate", "firewatch_certificate_url", "image/*", "firewatch-certificate", (url) => <ImagePreview url={url} alt="Firewatch Certificate" />)}
+          {renderDocumentCard("Driver License", "driver_license_url", "image/*,.heic,.heif", "driver-license", (url, fileName, onResolvedUrl) => <ImagePreview url={url} alt="Driver License" fileName={fileName} onResolvedUrl={onResolvedUrl} />)}
+          {renderDocumentCard("Security License", "security_guard_license_url", "image/*,.heic,.heif", "security-guard-license", (url, fileName, onResolvedUrl) => <ImagePreview url={url} alt="Security License" fileName={fileName} onResolvedUrl={onResolvedUrl} />)}
+          {renderDocumentCard("Headshot Image", "headshot_image_url", "image/*,.heic,.heif", "headshot-image", (url, fileName, onResolvedUrl) => <ImagePreview url={url} alt="Headshot Image" fileName={fileName} onResolvedUrl={onResolvedUrl} />)}
+          {renderDocumentCard("Firewatch Certificate", "firewatch_certificate_url", "image/*,.heic,.heif", "firewatch-certificate", (url, fileName, onResolvedUrl) => <ImagePreview url={url} alt="Firewatch Certificate" fileName={fileName} onResolvedUrl={onResolvedUrl} />)}
         </div>
       </div>
 
@@ -207,6 +226,28 @@ export function GuardDocuments({
           </div>
         ))}
       </div>
+
+      <Dialog open={!!videoPreviewUrl} onOpenChange={(open) => !open && setVideoPreviewUrl(null)}>
+        <DialogContent className="max-w-3xl bg-white p-0 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+          <DialogHeader className="px-5 py-3.5 bg-slate-50/80 border-b border-slate-100">
+            <DialogTitle className="text-base font-bold text-slate-900">Verification Video</DialogTitle>
+            <DialogDescription className="text-xs text-slate-500">
+              {getDocumentFilename(videoPreviewUrl || undefined)}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="p-4 bg-slate-950 flex items-center justify-center">
+            {videoPreviewUrl && (
+              <video
+                src={videoPreviewUrl}
+                controls
+                autoPlay
+                playsInline
+                className="w-full max-h-[75vh] rounded-lg bg-black"
+              />
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

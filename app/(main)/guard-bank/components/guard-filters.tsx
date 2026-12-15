@@ -67,19 +67,23 @@ export function GuardFilters({
     }
 
     const safeOptions: string[] = Array.isArray(options)
-      ? options
-        .map((opt: any) => {
-          if (typeof opt === "string") return opt.trim();
-          if (typeof opt === "number") return String(opt);
-          if (opt && typeof opt === "object") {
-            if (typeof opt.name === "string") return opt.name.trim();
-            if (typeof opt.label === "string") return opt.label.trim();
-            if (typeof opt.value === "string") return opt.value.trim();
-            return "";
-          }
-          return "";
-        })
-        .filter((opt) => typeof opt === "string" && opt.length > 0)
+      ? Array.from(
+          new Set(
+            options
+              .map((opt: any) => {
+                if (typeof opt === "string") return opt.trim();
+                if (typeof opt === "number") return String(opt);
+                if (opt && typeof opt === "object") {
+                  if (typeof opt.name === "string") return opt.name.trim();
+                  if (typeof opt.label === "string") return opt.label.trim();
+                  if (typeof opt.value === "string") return opt.value.trim();
+                  return "";
+                }
+                return "";
+              })
+              .filter((opt) => typeof opt === "string" && opt.length > 0)
+          )
+        )
       : [];
 
     return (

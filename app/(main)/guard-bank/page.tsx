@@ -435,6 +435,21 @@ function GuardBankContent() {
     );
   };
 
+  const renderEmptyState = (
+    title: string,
+    description: string,
+    iconBgClass: string,
+    icon: React.ReactNode
+  ) => (
+    <div className="col-span-full py-10 px-4 flex flex-col items-center justify-center text-center rounded-xl bg-gradient-to-b from-slate-50/70 to-white border border-dashed border-slate-200/80">
+      <div className={cn("w-12 h-12 rounded-2xl border flex items-center justify-center mb-3 shadow-2xs", iconBgClass)}>
+        {icon}
+      </div>
+      <p className="text-sm font-semibold text-slate-800">{title}</p>
+      <p className="text-xs text-slate-500 mt-1 max-w-xs">{description}</p>
+    </div>
+  );
+
   return (
     <div className="p-0 sm:p-4 md:p-6 max-w-[1500px] mx-auto space-y-8 animate-in fade-in duration-500">
       <div className="space-y-1">
@@ -474,7 +489,7 @@ function GuardBankContent() {
           })}
         </div>
 
-        <div className="p-6 min-h-[500px] flex flex-col">
+        <div className="p-6 flex flex-col">
           {activeTab === "home" && (
             <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 space-y-6 flex flex-col flex-1">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4">
@@ -519,7 +534,7 @@ function GuardBankContent() {
             <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 space-y-6 flex flex-col flex-1">
               <div className="flex flex-col items-center justify-center border-b border-slate-100 pb-5">
                 <div className="flex items-center gap-2">
-                  <CircleDot className="w-5 h-5 text-red-500" strokeWidth={2.5} />
+                  <CircleDot className="w-5 h-5 text-orange-500" strokeWidth={2.5} />
                   <h2 className="text-xl font-bold text-slate-800 tracking-tight">Waiting for approval guards</h2>
                 </div>
               </div>
@@ -565,7 +580,12 @@ function GuardBankContent() {
                       </div>
                     ))
                   ) : guardsData.length === 0 ? (
-                    <div className="col-span-full py-8 text-center text-slate-500 font-medium">No more data</div>
+                    renderEmptyState(
+                      "No waiting for approval guards found",
+                      "Try adjusting your search, status, or location filters.",
+                      "bg-orange-50 border-orange-100",
+                      <CircleDot className="w-5 h-5 text-orange-500" />
+                    )
                   ) : guardsData.map((guard) => (
                     <GuardCard
                       key={guard.id}
@@ -630,7 +650,12 @@ function GuardBankContent() {
                       </div>
                     ))
                   ) : guardsData.length === 0 ? (
-                    <div className="col-span-full py-8 text-center text-slate-500 font-medium">No more data</div>
+                    renderEmptyState(
+                      "No approved guards found",
+                      "Try adjusting your search, status, or location filters.",
+                      "bg-emerald-50 border-emerald-100",
+                      <CheckCircle className="w-5 h-5 text-emerald-600" />
+                    )
                   ) : guardsData.map((guard) => (
                     <GuardCard
                       key={guard.id}
@@ -695,7 +720,12 @@ function GuardBankContent() {
                       </div>
                     ))
                   ) : guardsData.length === 0 ? (
-                    <div className="col-span-full py-8 text-center text-slate-500 font-medium">No more data</div>
+                    renderEmptyState(
+                      "No disqualified guards found",
+                      "Try adjusting your search, status, or location filters.",
+                      "bg-slate-100 border-slate-200/80",
+                      <XCircle className="w-5 h-5 text-slate-500" />
+                    )
                   ) : guardsData.map((guard) => (
                     <GuardCard
                       key={guard.id}
