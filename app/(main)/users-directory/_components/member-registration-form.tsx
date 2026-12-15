@@ -43,7 +43,7 @@ export function MemberRegistrationForm({ onBack }: { onBack: () => void }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState<any>({ name: "United States", code: "US", dialCode: "+1" });
-  
+
   const countryOptions = Country.getAllCountries().filter((c: any) => Object.keys(ALLOWED_COUNTRIES).includes(c.isoCode));
 
   const [formData, setFormData] = useState({
@@ -144,7 +144,7 @@ export function MemberRegistrationForm({ onBack }: { onBack: () => void }) {
           type="button"
           variant="outline"
           onClick={onBack}
-          className="cursor-pointer border-slate-200 text-slate-700 hover:bg-slate-100 rounded-xl"
+          className="cursor-pointer border-slate-200 text-slate-700 hover:bg-slate-100 rounded-lg"
         >
           <ArrowLeft className="w-4 h-4 mr-2" /> Back to Staff Member List
         </Button>
@@ -155,7 +155,7 @@ export function MemberRegistrationForm({ onBack }: { onBack: () => void }) {
           <form onSubmit={handleRegister} className="space-y-6" noValidate>
             <div className="space-y-4">
               <h3 className="text-sm font-bold text-slate-700 border-b pb-2">Member Information</h3>
-              
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-[11px] font-bold text-slate-800 uppercase tracking-wider ml-1">First Name</label>
@@ -317,7 +317,7 @@ export function MemberRegistrationForm({ onBack }: { onBack: () => void }) {
               <Button
                 type="submit"
                 disabled={isRegistering}
-                className="cursor-pointer h-12 px-12 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-xl font-bold shadow-lg shadow-blue-200 transition-all active:scale-95 disabled:opacity-70 text-base"
+                className="cursor-pointer h-12 px-12 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg font-bold shadow-lg shadow-blue-200 transition-all active:scale-95 disabled:opacity-70 text-base"
               >
                 {isRegistering ? (
                   <div className="flex items-center gap-2">

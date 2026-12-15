@@ -41,7 +41,7 @@ export function GuardNotesAndBadge({
             <Button
               onClick={handleSaveNotes}
               disabled={isSavingNotes}
-              className="bg-[#0064cb] hover:bg-[#0052ae] text-white px-5 rounded-lg h-9 font-bold text-xs flex items-center gap-1.5 shadow-sm shadow-blue-200/50 cursor-pointer"
+              className="bg-[#0064cb] hover:bg-[#0052ae] text-white px-5 rounded-md h-9 font-bold text-xs flex items-center gap-1.5 shadow-sm shadow-blue-200/50 cursor-pointer"
             >
               {isSavingNotes ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <NotebookText className="w-3.5 h-3.5" />}
               Save Note
@@ -58,7 +58,7 @@ export function GuardNotesAndBadge({
               <h3 className="font-bold text-slate-800 text-[14px] uppercase">Fast Guard Badge ID</h3>
             </div>
             {!guard.guard_badge_url && (
-              <Button onClick={() => setIsCreateModalOpen(true)} className="bg-[#0064cb] hover:bg-[#0052ae] text-white text-[11px] font-bold px-3 h-8 rounded-lg flex items-center gap-1.5 cursor-pointer border-none shadow-sm shadow-blue-200/50">
+              <Button onClick={() => setIsCreateModalOpen(true)} className="bg-[#0064cb] hover:bg-[#0052ae] text-white text-[11px] font-bold px-3 h-8 rounded-md flex items-center gap-1.5 cursor-pointer border-none shadow-sm shadow-blue-200/50">
                 <Plus className="w-3.5 h-3.5" />
                 Create Badge ID
               </Button>

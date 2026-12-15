@@ -158,11 +158,10 @@ export function AccountStatusDialog({
                 disabled={isLoading}
                 rows={4}
                 placeholder={details.placeholder}
-                className={`w-full p-3 text-[13px] rounded-lg border bg-slate-50/50 focus:bg-white text-slate-900 placeholder:text-slate-400 transition-all resize-none focus:outline-none focus:ring-2 ${
-                  error
-                    ? "border-red-400 focus:ring-red-100 focus:border-red-500"
-                    : "border-slate-200 focus:ring-blue-100 focus:border-[#0064cb]"
-                }`}
+                className={`w-full p-3 text-[13px] rounded-lg border bg-slate-50/50 focus:bg-white text-slate-900 placeholder:text-slate-400 transition-all resize-none focus:outline-none focus:ring-2 ${error
+                  ? "border-red-400 focus:ring-red-100 focus:border-red-500"
+                  : "border-slate-200 focus:ring-blue-100 focus:border-[#0064cb]"
+                  }`}
               />
               {error && (
                 <p className="text-[12px] font-medium text-red-500">{error}</p>
@@ -176,14 +175,14 @@ export function AccountStatusDialog({
               variant="outline"
               onClick={onClose}
               disabled={isLoading}
-              className="h-10 px-5 rounded-xl font-bold text-slate-700 bg-white hover:bg-slate-100 border-slate-200 cursor-pointer"
+              className="h-10 px-5 rounded-lg font-bold text-slate-700 bg-white hover:bg-slate-100 border-slate-200 cursor-pointer"
             >
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={isLoading}
-              className={`h-10 px-6 rounded-xl font-bold cursor-pointer transition-all border-none ${details.submitBtnClass}`}
+              className={`h-10 px-6 rounded-lg font-bold cursor-pointer transition-all border-none ${details.submitBtnClass}`}
             >
               {isLoading ? (
                 <>

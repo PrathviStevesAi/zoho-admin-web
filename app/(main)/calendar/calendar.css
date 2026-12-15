@@ -74,11 +74,21 @@
   color: #0f172a;
 }
 
+.fc-theme-standard .fc-list {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
 .fc .fc-list-empty {
-  background-color: #fafafa;
-  color: #94a3b8;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  color: #64748b;
   font-weight: 500;
-  padding: 40px;
+  padding: 56px 24px;
+}
+
+.calendar-wrapper:has(.fc-list-empty):not(:has(.animate-pulse)) {
+  min-height: 0 !important;
 }
 
 .calendar-wrapper {

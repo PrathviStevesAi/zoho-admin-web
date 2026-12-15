@@ -119,33 +119,33 @@ export function ApproveGuardDialog({
 
         <div className="px-6 py-4 space-y-6 flex-1 overflow-y-auto">
           {!isUpdateMode && (
-          <div className="space-y-2.5">
-            <div className="flex items-center gap-2 text-[#0064cb]">
-              <User className="w-[15px] h-[15px] stroke-[2.5]" />
-              <h3 className="font-bold text-slate-800 text-[13px]">Guard Information</h3>
-            </div>
-
-            <div className="bg-[#f8fafc] border border-slate-200/60 rounded-[14px] p-4 flex items-center gap-4 shadow-sm">
-              <div className="w-12 h-12 rounded-full bg-[#0064cb] text-white flex items-center justify-center font-bold text-[17px] shrink-0">
-                {guard ? getInitials(guard.first_name, guard.last_name) : "G"}
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-2 text-[#0064cb]">
+                <User className="w-[15px] h-[15px] stroke-[2.5]" />
+                <h3 className="font-bold text-slate-800 text-[13px]">Guard Information</h3>
               </div>
-              <div className="space-y-0.5 min-w-0">
-                <h4 className="font-bold text-slate-900 text-[14px] truncate tracking-tight">
-                  {guard ? `${guard.first_name || ""} ${guard.last_name || ""}`.trim() : "Guard Name"}
-                </h4>
-                <div className="flex items-center gap-4 text-[12px] text-slate-500 font-medium pt-0.5">
-                  <div className="flex items-center gap-1.5 truncate">
-                    <Mail className="w-3.5 h-3.5 shrink-0" />
-                    <span className="truncate">{guard?.email || "N/A"}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <Phone className="w-3.5 h-3.5 shrink-0" />
-                    <span>{guard?.phone_number || "N/A"}</span>
+
+              <div className="bg-[#f8fafc] border border-slate-200/60 rounded-[14px] p-4 flex items-center gap-4 shadow-sm">
+                <div className="w-12 h-12 rounded-full bg-[#0064cb] text-white flex items-center justify-center font-bold text-[17px] shrink-0">
+                  {guard ? getInitials(guard.first_name, guard.last_name) : "G"}
+                </div>
+                <div className="space-y-0.5 min-w-0">
+                  <h4 className="font-bold text-slate-900 text-[14px] truncate tracking-tight">
+                    {guard ? `${guard.first_name || ""} ${guard.last_name || ""}`.trim() : "Guard Name"}
+                  </h4>
+                  <div className="flex items-center gap-4 text-[12px] text-slate-500 font-medium pt-0.5">
+                    <div className="flex items-center gap-1.5 truncate">
+                      <Mail className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">{guard?.email || "N/A"}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <Phone className="w-3.5 h-3.5 shrink-0" />
+                      <span>{guard?.phone_number || "N/A"}</span>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
           )}
 
           <div className="space-y-3">
@@ -217,14 +217,14 @@ export function ApproveGuardDialog({
             variant="outline"
             onClick={onClose}
             disabled={isLoading}
-            className="flex-1 h-11 rounded-xl font-bold text-slate-700 bg-white hover:bg-slate-50 border-slate-200 transition-all active:scale-95 cursor-pointer"
+            className="flex-1 h-11 rounded-lg font-bold text-slate-700 bg-white hover:bg-slate-50 border-slate-200 transition-all active:scale-95 cursor-pointer"
           >
             Cancel
           </Button>
           <Button
             onClick={handleConfirm}
             disabled={isLoading || selectedLevel === null || (isUpdateMode && selectedLevel === guard?.guard_level)}
-            className="flex-1 h-11 rounded-xl font-bold text-white bg-[#22c55e] hover:bg-[#16a34a] transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed border-none shadow-sm shadow-green-600/20"
+            className="flex-1 h-11 rounded-lg font-bold text-white bg-[#22c55e] hover:bg-[#16a34a] transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed border-none shadow-sm shadow-green-600/20"
           >
             {isLoading ? (
               <Loader2 className="w-4 h-4 animate-spin" />

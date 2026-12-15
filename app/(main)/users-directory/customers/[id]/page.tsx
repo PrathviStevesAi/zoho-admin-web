@@ -521,7 +521,7 @@ function CustomerViewContent() {
         <p className="text-slate-500 font-medium">Customer not found.</p>
         <Button
           variant="outline"
-          className="mt-4 cursor-pointer rounded-xl border-slate-200 text-slate-700 hover:bg-slate-100"
+          className="mt-4 cursor-pointer rounded-lg border-slate-200 text-slate-700 hover:bg-slate-100"
           onClick={() => router.push("/users-directory/customers")}
         >
           <ArrowLeft className="w-4 h-4 mr-2" /> Back to Customer List
@@ -579,7 +579,7 @@ function CustomerViewContent() {
                   variant="outline"
                   onClick={handleCancel}
                   disabled={isSaving}
-                  className="cursor-pointer border-slate-200 text-slate-700 hover:bg-slate-100 rounded-xl h-10 px-4"
+                  className="cursor-pointer border-slate-200 text-slate-700 hover:bg-slate-100 rounded-lg h-10 px-4"
                 >
                   <X className="w-4 h-4 mr-2" /> Cancel
                 </Button>
@@ -587,7 +587,7 @@ function CustomerViewContent() {
                   type="button"
                   onClick={handleSave}
                   disabled={isSaving || !hasChanges}
-                  className="cursor-pointer bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-xl font-bold shadow-md shadow-blue-200 transition-all active:scale-95 h-10 px-5 disabled:opacity-50"
+                  className="cursor-pointer bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg font-bold shadow-md shadow-blue-200 transition-all active:scale-95 h-10 px-5 disabled:opacity-50"
                 >
                   {isSaving ? (
                     <>
@@ -606,14 +606,14 @@ function CustomerViewContent() {
                   type="button"
                   variant="outline"
                   onClick={() => router.push("/users-directory/customers")}
-                  className="cursor-pointer border-slate-200 text-slate-700 hover:bg-slate-100 rounded-xl h-10 px-4"
+                  className="cursor-pointer border-slate-200 text-slate-700 hover:bg-slate-100 rounded-lg h-10 px-4"
                 >
                   <ArrowLeft className="w-4 h-4 mr-2" /> Back to Customer List
                 </Button>
                 <Button
                   type="button"
                   onClick={() => setIsEditing(true)}
-                  className="cursor-pointer bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-xl font-bold shadow-md shadow-blue-200 transition-all active:scale-95 h-10 px-5"
+                  className="cursor-pointer bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg font-bold shadow-md shadow-blue-200 transition-all active:scale-95 h-10 px-5"
                 >
                   <Edit className="w-4 h-4 mr-2" /> Edit Customer
                 </Button>
@@ -774,8 +774,8 @@ function CustomerViewContent() {
                                 setIsDropdownOpen(false);
                               }}
                               className={`w-full flex items-center gap-3 px-4 py-2.5 text-left text-sm hover:bg-slate-50 transition-colors cursor-pointer ${selectedCountry.code === country.code
-                                  ? "bg-blue-50/30 font-semibold text-[#0064cb]"
-                                  : "text-slate-700"
+                                ? "bg-blue-50/30 font-semibold text-[#0064cb]"
+                                : "text-slate-700"
                                 }`}
                             >
                               <img

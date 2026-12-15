@@ -469,6 +469,19 @@ function CalendarContent() {
               return "function";
             }}
             eventDisplay="list-item"
+            noEventsContent={() => (
+              <div className="flex flex-col items-center justify-center text-center py-4">
+                <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center mb-3 shadow-xs">
+                  <CalendarIcon className="w-6 h-6 text-[#0064cb]" />
+                </div>
+                <p className="text-sm sm:text-base font-semibold text-slate-800">
+                  No events to display
+                </p>
+                <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xs">
+                  There are no shifts scheduled for this period.
+                </p>
+              </div>
+            )}
             loading={(loadingState) => setIsLoading(loadingState)}
             viewDidMount={(info) => setCurrentDate(info.view.title)}
             eventDidMount={(info) => {

@@ -57,7 +57,7 @@ function CustomerDirectoryContent() {
       router.push("/dashboard");
     }
   };
-  
+
   const [currentPage, setCurrentPage] = useState(1);
   const [pagination, setPagination] = useState<any>(null);
 
@@ -74,7 +74,7 @@ function CustomerDirectoryContent() {
     description: "",
     confirmText: "",
     isDanger: false,
-    action: async () => {},
+    action: async () => { },
   });
   const [isDialogLoading, setIsDialogLoading] = useState(false);
 
@@ -205,7 +205,7 @@ function CustomerDirectoryContent() {
                   </div>
                   <Button
                     onClick={() => setView("register")}
-                    className="h-10 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-xl font-bold shadow-lg shadow-blue-200 transition-all active:scale-95 px-4 whitespace-nowrap cursor-pointer"
+                    className="h-10 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg font-bold shadow-lg shadow-blue-200 transition-all active:scale-95 px-4 whitespace-nowrap cursor-pointer"
                   >
                     <UserPlus className="w-4 h-4 mr-2" /> Add New Customer
                   </Button>
@@ -251,8 +251,8 @@ function CustomerDirectoryContent() {
                       </TableRow>
                     ) : (
                       customers.map((customer) => (
-                        <TableRow 
-                          key={customer.id || customer.customer_id || Math.random()} 
+                        <TableRow
+                          key={customer.id || customer.customer_id || Math.random()}
                           className="group hover:bg-slate-50/50 border-slate-50 transition-colors cursor-pointer"
                           onClick={() => router.push(`/users-directory/customers/${customer.id || customer.customer_id}${customer.customer_id ? `?customer_id=${customer.customer_id}` : ''}`)}
                         >

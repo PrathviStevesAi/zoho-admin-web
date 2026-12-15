@@ -444,7 +444,7 @@ function ShiftReportContent() {
 
                 <Button
                   onClick={handleExport}
-                  className="cursor-pointer h-10 px-5 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-xl font-bold text-xs shadow-md shadow-blue-200 transition-all active:scale-95 flex items-center gap-2 shrink-0"
+                  className="cursor-pointer h-10 px-5 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg font-bold text-xs shadow-md shadow-blue-200 transition-all active:scale-95 flex items-center gap-2 shrink-0"
                 >
                   <Download className="w-4 h-4" />
                   <span>Export</span>

@@ -175,14 +175,26 @@ export default function StaffDirectoryPage() {
           <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-slate-600 font-medium">All Staff</span>
         </div>
-        <div className="flex items-center gap-3">
-          <Link
-            href="/dashboard"
-            className="p-2 bg-white rounded-lg border border-slate-200 text-slate-700 hover:text-[#0064cb] transition-all"
-          >
-            <ArrowLeft className="w-4 h-4" />
-          </Link>
-          <h1 className="text-2xl font-bold text-slate-900">All Staff Directory</h1>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <Link
+              href="/dashboard"
+              className="p-2 bg-white rounded-lg border border-slate-200 text-slate-700 hover:text-[#0064cb] transition-all"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
+            <h1 className="text-2xl font-bold text-slate-900">All Staff Directory</h1>
+          </div>
+
+          {view !== "register" && (
+            <button
+              onClick={() => setView("register")}
+              className="h-[42px] bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg font-semibold shadow-md transition-all active:scale-95 px-5 whitespace-nowrap cursor-pointer flex items-center justify-center gap-2 w-fit"
+            >
+              <UserPlus className="w-[18px] h-[18px]" />
+              Add New Staff
+            </button>
+          )}
         </div>
       </div>
 
@@ -191,8 +203,8 @@ export default function StaffDirectoryPage() {
           <MemberRegistrationForm onBack={() => { setView("list"); loadStaff(); }} />
         ) : (
           <div className="space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-              <div className="flex items-center gap-6 flex-1 overflow-x-auto pb-[1px]">
+            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+              <div className="flex items-center gap-6 px-6 pt-4 border-b border-slate-100 overflow-x-auto">
                 <button
                   onClick={() => setActiveTab("All Staff")}
                   className={`cursor-pointer flex items-center gap-2 pb-3 px-1 border-b-2 font-semibold transition-all whitespace-nowrap ${activeTab === "All Staff"
@@ -233,17 +245,7 @@ export default function StaffDirectoryPage() {
                   </span>
                 </button>
               </div>
-              <button
-                onClick={() => setView("register")}
-                className="h-[42px] bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-xl font-semibold shadow-md transition-all active:scale-95 px-6 whitespace-nowrap cursor-pointer flex items-center gap-2"
-              >
-                <UserPlus className="w-[18px] h-[18px]" />
-                Add New Staff
-              </button>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mt-6">
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto mt-4">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-slate-100 bg-slate-50/50">

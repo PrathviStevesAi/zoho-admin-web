@@ -239,7 +239,7 @@ function GuardShiftsContent() {
       </div>
 
       <div className="w-full">
-        <Card className="border-none shadow-xl rounded-2xl overflow-hidden bg-white min-h-[600px] flex flex-col !gap-0 !py-0">
+        <Card className="border border-slate-200/80 shadow-sm rounded-2xl overflow-hidden bg-white flex flex-col !gap-0 !py-0">
           <CardHeader className="p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 border-b border-slate-100 bg-white">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-lg bg-blue-50 flex items-center justify-center text-[#0064cb] shrink-0 border border-blue-100/60">
@@ -300,9 +300,15 @@ function GuardShiftsContent() {
                       </TableRow>
                     ))
                   ) : shifts.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={8} className="text-center py-12 text-slate-500 text-sm font-medium">
-                        No shifts found.
+                    <TableRow className="hover:bg-transparent">
+                      <TableCell colSpan={8} className="text-center py-12">
+                        <div className="flex flex-col items-center justify-center">
+                          <div className="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200/70 flex items-center justify-center mb-3">
+                            <TypeIcon className="w-5 h-5 text-slate-400" />
+                          </div>
+                          <p className="text-sm font-semibold text-slate-800">No shifts found</p>
+                          <p className="text-xs text-slate-500 mt-0.5">There are no shifts available in this category.</p>
+                        </div>
                       </TableCell>
                     </TableRow>
                   ) : (

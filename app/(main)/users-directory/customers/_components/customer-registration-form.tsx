@@ -185,7 +185,7 @@ export function CustomerRegistrationForm({ onBack }: { onBack: () => void }) {
       setIsVerifyingEmail(true);
       const res = await verifyCustomerEmailAction(formData.email);
       setIsVerifyingEmail(false);
-      
+
       if (res.success) {
         setIsEmailVerified(true);
       } else {
@@ -349,7 +349,7 @@ export function CustomerRegistrationForm({ onBack }: { onBack: () => void }) {
           type="button"
           variant="outline"
           onClick={onBack}
-          className="cursor-pointer border-slate-200 text-slate-700 hover:bg-slate-100 rounded-xl"
+          className="cursor-pointer border-slate-200 text-slate-700 hover:bg-slate-100 rounded-lg"
         >
           <ArrowLeft className="w-4 h-4 mr-2" /> Back to Customer List
         </Button>

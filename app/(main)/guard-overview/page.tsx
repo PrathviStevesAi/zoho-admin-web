@@ -463,8 +463,20 @@ function GuardOverviewContent() {
               ))}
             </div>
           ) : reviews.length === 0 ? (
-            <div className="py-12 text-center text-slate-500 text-sm font-medium">
-              No reviews found.
+            <div className="py-10 px-4 flex flex-col items-center justify-center text-center rounded-xl bg-gradient-to-b from-slate-50/70 to-white border border-dashed border-slate-200/80">
+              <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center mb-3 shadow-2xs">
+                <Star className="w-5 h-5 text-amber-500" />
+              </div>
+              <p className="text-sm font-semibold text-slate-800">
+                No reviews found
+              </p>
+              <p className="text-xs text-slate-500 mt-1 max-w-xs">
+                {activeTab === "customer"
+                  ? "No customer reviews have been submitted for this guard yet."
+                  : activeTab === "fastguard"
+                    ? "No FastGuard reviews have been recorded for this guard yet."
+                    : "Customer and FastGuard reviews for this guard will appear here."}
+              </p>
             </div>
           ) : (
             <div className="space-y-6">

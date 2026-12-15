@@ -336,7 +336,7 @@ export function PersonnelShiftsTable({
 
                   return (
                     <TableRow
-                      key={shift.shift_id || idx}
+                      key={`${shift.shift_id || "shift"}-${idx}`}
                       onClick={() => {
                         if (targetUrl) router.push(targetUrl);
                       }}

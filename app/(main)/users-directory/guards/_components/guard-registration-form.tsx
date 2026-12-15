@@ -193,7 +193,7 @@ export function GuardRegistrationForm({ onBack, countries }: any) {
           type="button"
           variant="outline"
           onClick={onBack}
-          className="cursor-pointer border-slate-200 text-slate-700 hover:bg-slate-100 rounded-xl"
+          className="cursor-pointer border-slate-200 text-slate-700 hover:bg-slate-100 rounded-lg"
         >
           <ArrowLeft className="w-4 h-4 mr-2" /> Back to Guard List
         </Button>
@@ -240,14 +240,14 @@ export function GuardRegistrationForm({ onBack, countries }: any) {
             variant="outline"
             disabled={isRegistering}
             onClick={onBack}
-            className="cursor-pointer h-12 px-8 border-slate-300 text-slate-700 hover:bg-slate-100 hover:text-slate-900 rounded-xl font-bold transition-all active:scale-95 disabled:opacity-70 text-base"
+            className="cursor-pointer h-12 px-8 border-slate-300 text-slate-700 hover:bg-slate-100 hover:text-slate-900 rounded-lg font-bold transition-all active:scale-95 disabled:opacity-70 text-base"
           >
             Cancel
           </Button>
           <Button
             type="submit"
             disabled={isRegistering}
-            className="cursor-pointer h-12 px-12 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-xl font-bold shadow-lg shadow-blue-200 transition-all active:scale-95 disabled:opacity-70 text-base"
+            className="cursor-pointer h-12 px-12 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg font-bold shadow-lg shadow-blue-200 transition-all active:scale-95 disabled:opacity-70 text-base"
           >
             {isRegistering ? (
               <div className="flex items-center gap-2">

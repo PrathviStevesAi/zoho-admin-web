@@ -377,7 +377,7 @@ export default function GuardDirectoryPage() {
                   )}
                   <Button
                     onClick={() => setView("register")}
-                    className="h-10 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-xl font-bold shadow-lg shadow-blue-200 transition-all active:scale-95 px-4 whitespace-nowrap cursor-pointer"
+                    className="h-10 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg font-bold shadow-lg shadow-blue-200 transition-all active:scale-95 px-4 whitespace-nowrap cursor-pointer"
                   >
                     <UserPlus className="w-4 h-4 mr-2" /> Add New Guard
                   </Button>
@@ -627,201 +627,201 @@ export default function GuardDirectoryPage() {
                             isFastGuard
                               ? `/provider-management/fastguard`
                               : profileId && (rawType === "agency" || rawType === "agent")
-                              ? `/provider-management/${rawType}/${profileId}`
-                              : null;
+                                ? `/provider-management/${rawType}/${profileId}`
+                                : null;
 
                           return (
-                          <TableRow
-                            key={guard.guard_id}
-                            className="group hover:bg-slate-50/50 border-slate-50 transition-colors cursor-pointer"
-                            onClick={() => {
-                              if (guard.application_id) {
-                                router.push(`/guard-bank/${guard.application_id}`);
-                              }
-                            }}
-                          >
-                            <TableCell className="px-6 py-4">
-                              <div className="flex items-center gap-3">
-                                <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-700">
-                                  <User className="w-4 h-4" />
+                            <TableRow
+                              key={guard.guard_id}
+                              className="group hover:bg-slate-50/50 border-slate-50 transition-colors cursor-pointer"
+                              onClick={() => {
+                                if (guard.application_id) {
+                                  router.push(`/guard-bank/${guard.application_id}`);
+                                }
+                              }}
+                            >
+                              <TableCell className="px-6 py-4">
+                                <div className="flex items-center gap-3">
+                                  <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-700">
+                                    <User className="w-4 h-4" />
+                                  </div>
+                                  <span className="text-sm font-bold text-slate-700 whitespace-nowrap">
+                                    {guard.first_name || "---"} {guard.last_name || "---"}
+                                  </span>
                                 </div>
-                                <span className="text-sm font-bold text-slate-700 whitespace-nowrap">
-                                  {guard.first_name || "---"} {guard.last_name || "---"}
-                                </span>
-                              </div>
-                            </TableCell>
-                            <TableCell className="py-4 px-4">
-                              <span className="text-xs text-slate-800 font-medium">{guard.email}</span>
-                            </TableCell>
-                            <TableCell className="py-4 px-4">
-                              <span className="text-xs text-slate-800 font-medium whitespace-nowrap">{guard.phone_number || "---"}</span>
-                            </TableCell>
-                            <TableCell className="py-4 px-4">
-                              {providerHref && providerName !== "---" ? (
-                                <Link
-                                  href={providerHref}
-                                  onClick={(e) => e.stopPropagation()}
-                                  className="text-xs font-semibold text-[#0064cb] hover:underline whitespace-nowrap"
-                                  title={providerName}
-                                >
-                                  {providerName}
-                                </Link>
-                              ) : providerName !== "---" ? (
-                                <span className="text-xs text-slate-800 font-medium whitespace-nowrap">
-                                  {providerName}
-                                </span>
-                              ) : (
-                                <span className="text-slate-400 text-xs font-medium">---</span>
-                              )}
-                            </TableCell>
-                            <TableCell className="py-4 px-4">
-                              {(() => {
-                                if (rawType === "agency") {
-                                  return (
-                                    <span
-                                      title={profileName || "Agency"}
-                                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200 capitalize whitespace-nowrap"
-                                    >
-                                      <Building2 className="w-3.5 h-3.5 text-purple-600 shrink-0" />
-                                      Agency
-                                    </span>
-                                  );
-                                }
-                                if (rawType === "agent") {
-                                  return (
-                                    <span
-                                      title={profileName || "Agent"}
-                                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 capitalize whitespace-nowrap"
-                                    >
-                                      <UserCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                                      Agent
-                                    </span>
-                                  );
-                                }
-                                if (rawType === "fastguard") {
-                                  return (
-                                    <span
-                                      title={profileName || "FastGuard Service"}
-                                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-[#0064cb] border border-blue-200 capitalize whitespace-nowrap"
-                                    >
-                                      <ShieldCheck className="w-3.5 h-3.5 text-[#0064cb] shrink-0" />
-                                      FastGuard
-                                    </span>
-                                  );
-                                }
-                                return <span className="text-slate-400 text-xs font-medium">---</span>;
-                              })()}
-                            </TableCell>
-                            <TableCell className="py-4 px-4">
-                              <div className="flex items-center gap-1">
-                                {guard.guard_level === 3 ? (
-                                  <>
-                                    <Star className="w-4 h-4 fill-purple-600 text-purple-600" />
-                                    <Star className="w-4 h-4 fill-purple-600 text-purple-600" />
-                                    <Star className="w-4 h-4 fill-purple-600 text-purple-600" />
-                                  </>
-                                ) : guard.guard_level === 2 ? (
-                                  <>
-                                    <Star className="w-4 h-4 fill-orange-500 text-orange-500" />
-                                    <Star className="w-4 h-4 fill-orange-500 text-orange-500" />
-                                  </>
-                                ) : guard.guard_level === 1 ? (
-                                  <>
-                                    <Star className="w-4 h-4 fill-green-600 text-green-600" />
-                                  </>
+                              </TableCell>
+                              <TableCell className="py-4 px-4">
+                                <span className="text-xs text-slate-800 font-medium">{guard.email}</span>
+                              </TableCell>
+                              <TableCell className="py-4 px-4">
+                                <span className="text-xs text-slate-800 font-medium whitespace-nowrap">{guard.phone_number || "---"}</span>
+                              </TableCell>
+                              <TableCell className="py-4 px-4">
+                                {providerHref && providerName !== "---" ? (
+                                  <Link
+                                    href={providerHref}
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="text-xs font-semibold text-[#0064cb] hover:underline whitespace-nowrap"
+                                    title={providerName}
+                                  >
+                                    {providerName}
+                                  </Link>
+                                ) : providerName !== "---" ? (
+                                  <span className="text-xs text-slate-800 font-medium whitespace-nowrap">
+                                    {providerName}
+                                  </span>
                                 ) : (
                                   <span className="text-slate-400 text-xs font-medium">---</span>
                                 )}
-                              </div>
-                            </TableCell>
-                            <TableCell className="py-4 px-4 text-center">
-                              <span
-                                className={cn(
-                                  "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border uppercase whitespace-nowrap",
-                                  guard.is_app_download
-                                    ? "bg-emerald-50 text-emerald-600 border-emerald-200"
-                                    : "bg-slate-50 text-slate-500 border-slate-200"
-                                )}
-                              >
-                                {guard.is_app_download ? "Yes" : "No"}
-                              </span>
-                            </TableCell>
-                            <TableCell className="py-4 px-4 text-center">
-                              <span className={cn(
-                                "text-xs font-bold",
-                                guard.armed ? "text-emerald-600" : "text-slate-700"
-                              )}>
-                                {guard.armed ? "Yes" : "No"}
-                              </span>
-                            </TableCell>
-                            <TableCell className="py-4 px-4 text-center">
-                              <span className={cn(
-                                "text-xs font-bold",
-                                guard.unarmed ? "text-emerald-600" : "text-slate-700"
-                              )}>
-                                {guard.unarmed ? "Yes" : "No"}
-                              </span>
-                            </TableCell>
-                            <TableCell className="py-4 px-4">
-                              <span className="text-xs text-slate-800 font-medium block truncate max-w-[150px]" title={guard.address}>
-                                {guard.address || "---"}
-                              </span>
-                            </TableCell>
-                            <TableCell className="py-4 px-4">
-                              {(() => {
-                                const statusVal = guard.account_status
-                                  ? String(guard.account_status).toLowerCase()
-                                  : guard.status !== false
-                                    ? "active"
-                                    : "inactive";
-                                const badgeClass =
-                                  statusVal === "active"
-                                    ? "bg-green-50 text-green-600 border-green-200"
-                                    : statusVal === "inactive"
-                                      ? "bg-amber-50 text-amber-600 border-amber-200"
-                                      : statusVal === "blocked"
-                                        ? "bg-red-50 text-red-600 border-red-200"
-                                        : statusVal === "archived"
-                                          ? "bg-slate-100 text-slate-600 border-slate-200"
-                                          : "bg-slate-100 text-slate-600 border-slate-200";
-                                return (
-                                  <span className={cn(
-                                    "px-2 py-0.5 rounded-full text-[9px] font-bold uppercase border whitespace-nowrap",
-                                    badgeClass
-                                  )}>
-                                    {statusVal}
-                                  </span>
-                                );
-                              })()}
-                            </TableCell>
-                            <TableCell className="px-6 py-4 text-right">
-                              <div onClick={(e) => e.stopPropagation()} className="flex justify-end">
-                                <DropdownMenu>
-                                  <DropdownMenuTrigger asChild>
-                                    <Button variant="ghost" className="h-8 w-8 p-0 text-slate-500 hover:text-slate-900">
-                                      <span className="sr-only">Open menu</span>
-                                      <MoreVertical className="h-4 w-4" />
-                                    </Button>
-                                  </DropdownMenuTrigger>
-                                  <DropdownMenuContent align="end" className="w-48">
-                                    <DropdownMenuItem onClick={() => router.push(`/guard-overview?guard_id=${guard.guard_id || guard.id || ""}&returnTo=${encodeURIComponent(typeof window !== "undefined" ? window.location.pathname + window.location.search : "/users-directory/guards")}`)} className="cursor-pointer py-2">
-                                      <Eye className="mr-2 h-4 w-4 text-slate-500" />
-                                      <span className="font-medium">Guard Overview</span>
-                                    </DropdownMenuItem>
-                                    <div className="py-1">
-                                      <DropdownMenuSeparator />
-                                    </div>
-                                    <DropdownMenuItem onClick={(e) => handleResendPassword(e, guard.guard_id, `${guard.first_name || ""} ${guard.last_name || ""}`.trim())} className="cursor-pointer py-2 text-[#0064cb] focus:text-[#0052ae]">
-                                      <KeyRound className="mr-2 h-4 w-4" />
-                                      <span className="font-medium">Resend Password</span>
-                                    </DropdownMenuItem>
-                                  </DropdownMenuContent>
-                                </DropdownMenu>
-                              </div>
-                            </TableCell>
-                          </TableRow>
-                        );
-                      })
+                              </TableCell>
+                              <TableCell className="py-4 px-4">
+                                {(() => {
+                                  if (rawType === "agency") {
+                                    return (
+                                      <span
+                                        title={profileName || "Agency"}
+                                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200 capitalize whitespace-nowrap"
+                                      >
+                                        <Building2 className="w-3.5 h-3.5 text-purple-600 shrink-0" />
+                                        Agency
+                                      </span>
+                                    );
+                                  }
+                                  if (rawType === "agent") {
+                                    return (
+                                      <span
+                                        title={profileName || "Agent"}
+                                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 capitalize whitespace-nowrap"
+                                      >
+                                        <UserCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                                        Agent
+                                      </span>
+                                    );
+                                  }
+                                  if (rawType === "fastguard") {
+                                    return (
+                                      <span
+                                        title={profileName || "FastGuard Service"}
+                                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-[#0064cb] border border-blue-200 capitalize whitespace-nowrap"
+                                      >
+                                        <ShieldCheck className="w-3.5 h-3.5 text-[#0064cb] shrink-0" />
+                                        FastGuard
+                                      </span>
+                                    );
+                                  }
+                                  return <span className="text-slate-400 text-xs font-medium">---</span>;
+                                })()}
+                              </TableCell>
+                              <TableCell className="py-4 px-4">
+                                <div className="flex items-center gap-1">
+                                  {guard.guard_level === 3 ? (
+                                    <>
+                                      <Star className="w-4 h-4 fill-purple-600 text-purple-600" />
+                                      <Star className="w-4 h-4 fill-purple-600 text-purple-600" />
+                                      <Star className="w-4 h-4 fill-purple-600 text-purple-600" />
+                                    </>
+                                  ) : guard.guard_level === 2 ? (
+                                    <>
+                                      <Star className="w-4 h-4 fill-orange-500 text-orange-500" />
+                                      <Star className="w-4 h-4 fill-orange-500 text-orange-500" />
+                                    </>
+                                  ) : guard.guard_level === 1 ? (
+                                    <>
+                                      <Star className="w-4 h-4 fill-green-600 text-green-600" />
+                                    </>
+                                  ) : (
+                                    <span className="text-slate-400 text-xs font-medium">---</span>
+                                  )}
+                                </div>
+                              </TableCell>
+                              <TableCell className="py-4 px-4 text-center">
+                                <span
+                                  className={cn(
+                                    "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border uppercase whitespace-nowrap",
+                                    guard.is_app_download
+                                      ? "bg-emerald-50 text-emerald-600 border-emerald-200"
+                                      : "bg-slate-50 text-slate-500 border-slate-200"
+                                  )}
+                                >
+                                  {guard.is_app_download ? "Yes" : "No"}
+                                </span>
+                              </TableCell>
+                              <TableCell className="py-4 px-4 text-center">
+                                <span className={cn(
+                                  "text-xs font-bold",
+                                  guard.armed ? "text-emerald-600" : "text-slate-700"
+                                )}>
+                                  {guard.armed ? "Yes" : "No"}
+                                </span>
+                              </TableCell>
+                              <TableCell className="py-4 px-4 text-center">
+                                <span className={cn(
+                                  "text-xs font-bold",
+                                  guard.unarmed ? "text-emerald-600" : "text-slate-700"
+                                )}>
+                                  {guard.unarmed ? "Yes" : "No"}
+                                </span>
+                              </TableCell>
+                              <TableCell className="py-4 px-4">
+                                <span className="text-xs text-slate-800 font-medium block truncate max-w-[150px]" title={guard.address}>
+                                  {guard.address || "---"}
+                                </span>
+                              </TableCell>
+                              <TableCell className="py-4 px-4">
+                                {(() => {
+                                  const statusVal = guard.account_status
+                                    ? String(guard.account_status).toLowerCase()
+                                    : guard.status !== false
+                                      ? "active"
+                                      : "inactive";
+                                  const badgeClass =
+                                    statusVal === "active"
+                                      ? "bg-green-50 text-green-600 border-green-200"
+                                      : statusVal === "inactive"
+                                        ? "bg-amber-50 text-amber-600 border-amber-200"
+                                        : statusVal === "blocked"
+                                          ? "bg-red-50 text-red-600 border-red-200"
+                                          : statusVal === "archived"
+                                            ? "bg-slate-100 text-slate-600 border-slate-200"
+                                            : "bg-slate-100 text-slate-600 border-slate-200";
+                                  return (
+                                    <span className={cn(
+                                      "px-2 py-0.5 rounded-full text-[9px] font-bold uppercase border whitespace-nowrap",
+                                      badgeClass
+                                    )}>
+                                      {statusVal}
+                                    </span>
+                                  );
+                                })()}
+                              </TableCell>
+                              <TableCell className="px-6 py-4 text-right">
+                                <div onClick={(e) => e.stopPropagation()} className="flex justify-end">
+                                  <DropdownMenu>
+                                    <DropdownMenuTrigger asChild>
+                                      <Button variant="ghost" className="h-8 w-8 p-0 text-slate-500 hover:text-slate-900">
+                                        <span className="sr-only">Open menu</span>
+                                        <MoreVertical className="h-4 w-4" />
+                                      </Button>
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent align="end" className="w-48">
+                                      <DropdownMenuItem onClick={() => router.push(`/guard-overview?guard_id=${guard.guard_id || guard.id || ""}&returnTo=${encodeURIComponent(typeof window !== "undefined" ? window.location.pathname + window.location.search : "/users-directory/guards")}`)} className="cursor-pointer py-2">
+                                        <Eye className="mr-2 h-4 w-4 text-slate-500" />
+                                        <span className="font-medium">Guard Overview</span>
+                                      </DropdownMenuItem>
+                                      <div className="py-1">
+                                        <DropdownMenuSeparator />
+                                      </div>
+                                      <DropdownMenuItem onClick={(e) => handleResendPassword(e, guard.guard_id, `${guard.first_name || ""} ${guard.last_name || ""}`.trim())} className="cursor-pointer py-2 text-[#0064cb] focus:text-[#0052ae]">
+                                        <KeyRound className="mr-2 h-4 w-4" />
+                                        <span className="font-medium">Resend Password</span>
+                                      </DropdownMenuItem>
+                                    </DropdownMenuContent>
+                                  </DropdownMenu>
+                                </div>
+                              </TableCell>
+                            </TableRow>
+                          );
+                        })
                       )}
                     </TableBody>
                   </Table>

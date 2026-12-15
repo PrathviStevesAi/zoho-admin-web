@@ -340,7 +340,7 @@ export default function MembershipDetailsPage() {
           <Button
             onClick={() => router.push("/membership")}
             variant="outline"
-            className="border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl h-10 px-4 cursor-pointer font-semibold"
+            className="border-slate-200 text-slate-700 hover:bg-slate-50 rounded-lg h-10 px-4 cursor-pointer font-semibold"
           >
             <ArrowLeft className="w-4 h-4 mr-2" /> Back to Benefits
           </Button>
