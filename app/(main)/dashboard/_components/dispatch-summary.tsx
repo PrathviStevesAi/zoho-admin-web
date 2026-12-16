@@ -53,8 +53,8 @@ function SummaryCard({ label, value, variant = "default", onClick }: SummaryCard
             className={cn("border shadow-none rounded-xl transition-all duration-300 hover:shadow-md hover:-translate-y-1 cursor-pointer", variants[variant])}
             onClick={onClick}
         >
-            <CardContent className="p-5 flex flex-col gap-2">
-                <span className={cn("text-sm font-semibold tracking-wider", textVariants[variant])}>
+            <CardContent className="p-3.5 sm:p-5 flex flex-col gap-1.5 sm:gap-2">
+                <span className={cn("text-xs sm:text-sm font-semibold tracking-wider", textVariants[variant])}>
                     {label}
                 </span>
                 <span className={cn("text-lg font-bold", valueVariants[variant])}>
@@ -145,7 +145,7 @@ export function DispatchSummary() {
 
     if (isLoading) {
         return (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-6 sm:mb-8">
                 {Array.from({ length: 5 }).map((_, i) => (
                     <Skeleton key={i} className="h-[100px] w-full rounded-xl" />
                 ))}
@@ -171,7 +171,7 @@ export function DispatchSummary() {
 
     return (
         <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8 animate-in fade-in slide-in-from-top-4 duration-500">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-6 sm:mb-8 animate-in fade-in slide-in-from-top-4 duration-500">
                 <SummaryCard label="All Shifts" value={data.scheduled} variant="default" onClick={() => handleCardClick("All Shifts", "default")} />
                 <SummaryCard label="Finished Shifts" value={data.finished} variant="success" onClick={() => handleCardClick("Finished Shifts", "success")} />
                 <SummaryCard label="Out of geofence" value={data.out_of_geofence} variant="warning" onClick={() => handleCardClick("Out of geofence", "warning")} />

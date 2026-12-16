@@ -345,7 +345,7 @@ export default function NewWorkOrderPage() {
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
               Create New Work Order
             </h1>
             <p className="text-[13px] text-slate-500 font-medium">
@@ -374,20 +374,20 @@ export default function NewWorkOrderPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 w-full sm:w-auto pt-1 sm:pt-0">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto pt-1 sm:pt-0">
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
                     onClick={() => setIsCustomerDialogOpen(true)}
-                    className="flex-1 sm:flex-initial h-9 px-2.5 sm:px-3 rounded-md border-blue-200 bg-blue-50/50 text-[#0064cb] hover:bg-blue-100/60 font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-1.5 whitespace-nowrap"
+                    className="w-full sm:w-auto h-9 px-3 rounded-md border-blue-200 bg-blue-50/50 text-[#0064cb] hover:bg-blue-100/60 font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-1.5 whitespace-nowrap"
                   >
                     <Search className="w-3.5 h-3.5 shrink-0" />
                     <span className="truncate">Select Customer from List</span>
                   </Button>
                   <Link
                     href="/users-directory/customers?returnTo=/new-work-order"
-                    className="flex-1 sm:flex-initial h-9 px-2.5 sm:px-3 rounded-md border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold text-xs transition-all flex items-center justify-center gap-1 whitespace-nowrap shrink-0"
+                    className="w-full sm:w-auto h-9 px-3 rounded-md border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold text-xs transition-all flex items-center justify-center gap-1 whitespace-nowrap shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5 shrink-0" />
                     <span className="truncate">Create New Customer</span>
@@ -818,20 +818,20 @@ export default function NewWorkOrderPage() {
               <p className="text-xs font-medium text-slate-500 text-center sm:text-left">
                 Fields marked with <span className="text-red-500 font-bold">*</span> are required to generate the work order.
               </p>
-              <div className="flex items-center gap-3 w-full sm:w-auto">
+              <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
                 <Button
                   type="button"
                   variant="outline"
                   disabled={isSubmitting}
                   onClick={handleCancel}
-                  className="flex-1 sm:flex-initial h-10 px-5 rounded-lg border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold text-sm transition-all cursor-pointer"
+                  className="w-full sm:w-auto h-10 px-5 rounded-lg border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold text-sm transition-all cursor-pointer"
                 >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 sm:flex-initial h-10 px-5 sm:px-7 rounded-lg bg-[#0064cb] hover:bg-[#0052ae] text-white font-semibold text-sm shadow-md shadow-blue-200 transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                  className="w-full sm:w-auto h-10 px-5 sm:px-7 rounded-lg bg-[#0064cb] hover:bg-[#0052ae] text-white font-semibold text-sm shadow-md shadow-blue-200 transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                 >
                   {isSubmitting ? (
                     <>

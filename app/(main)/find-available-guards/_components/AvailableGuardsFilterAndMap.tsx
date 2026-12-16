@@ -108,7 +108,7 @@ export function AvailableGuardsFilterAndMap({
   allGuards,
 }: AvailableGuardsFilterAndMapProps) {
   return (
-    <div className="p-6 border-b border-slate-100 bg-white">
+    <div className="p-4 sm:p-6 border-b border-slate-100 bg-white">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-4 space-y-4 bg-white">
           <div className="space-y-1.5">
@@ -534,7 +534,7 @@ export function AvailableGuardsFilterAndMap({
             </div>
           )}
 
-          <div className="flex items-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
             <Button
               type="button"
               disabled={isGuardsLoading || (locationType !== "all_guard" && locationType !== "all" && !centerLocation?.trim())}
@@ -544,7 +544,7 @@ export function AvailableGuardsFilterAndMap({
                   ? "Please enter a site location to search guards"
                   : undefined
               }
-              className="h-10 px-5 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg text-xs font-bold shadow-md shadow-[#0064cb]/20 flex items-center gap-2 cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
+              className="flex-1 sm:flex-initial justify-center h-10 px-5 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg text-xs font-bold shadow-md shadow-[#0064cb]/20 flex items-center gap-2 cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
             >
               {isGuardsLoading ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -564,12 +564,12 @@ export function AvailableGuardsFilterAndMap({
         </div>
 
         <div className="lg:col-span-8 space-y-0 rounded-xl overflow-hidden border border-slate-200 shadow-xs">
-          <div className="flex items-center justify-between px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs text-slate-700 font-medium">
-            <div className="flex items-center gap-1.5 font-bold text-black truncate max-w-[50%]" title={mapDisplayedLocation}>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs text-slate-700 font-medium">
+            <div className="flex items-center gap-1.5 font-bold text-black truncate max-w-full sm:max-w-[50%]" title={mapDisplayedLocation}>
               <MapPin className="w-3.5 h-3.5 text-blue-600 shrink-0" />
               <span className="truncate">{mapDisplayedLocation}</span>
             </div>
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:gap-3 sm:shrink-0">
               {locationType === "radius" ? (
                 <span>Radius: <strong className="text-slate-900">{radiusMiles} miles</strong></span>
               ) : (

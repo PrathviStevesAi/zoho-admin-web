@@ -30,17 +30,17 @@ export function DashboardHeader() {
     };
 
     return (
-        <div className={`flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${currentView === "guard-management" ? "mb-4 md:mb-6 pb-2" : "mb-0 md:mb-10 border-b border-border pb-4 md:pb-8"}`}>
-            <div className="space-y-1.5 w-full md:w-auto">
-                <h1 className="text-2xl font-bold text-foreground tracking-tight flex items-center gap-3">
+        <div className={`flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-6 ${currentView === "guard-management" ? "mb-4 md:mb-6 pb-2" : "mb-4 md:mb-10 border-b border-border pb-4 md:pb-8"}`}>
+            <div className="space-y-1 w-full md:w-auto">
+                <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight flex items-center gap-3">
                     {currentView === "guard-management" ? "Operation Dashboard" : "Dispatch View Dashboard"}
                 </h1>
-                <p className="text-muted-foreground text-[14px] max-w-2xl font-medium">
+                <p className="text-muted-foreground text-xs sm:text-[14px] max-w-2xl font-medium">
                     Real-time status of current operations and guard deployments.
                 </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-start sm:items-end gap-6 w-full md:w-auto">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-3 sm:gap-6 w-full md:w-auto">
                 <PeriodFilter />
                 <div className="flex flex-col gap-1 w-full sm:w-auto">
                     <span className="text-[14px] font-semibold text-slate-600 tracking-tight ml-1">View</span>

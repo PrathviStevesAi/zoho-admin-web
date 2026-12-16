@@ -192,11 +192,11 @@ export default function MemberActivityPage() {
     };
 
     return (
-      <div className="flex items-center justify-between pt-6 mt-auto">
-        <div className="text-sm font-medium text-slate-500">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 pt-5 sm:pt-6 mt-auto">
+        <div className="text-xs sm:text-sm font-medium text-slate-500 text-center sm:text-left">
           Showing <span className="font-bold text-slate-700">{start}</span> to <span className="font-bold text-slate-700">{end}</span> of <span className="font-bold text-slate-700">{totalCount}</span> entries
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center justify-center gap-1">
           <button
             disabled={currentPage === 1}
             onClick={() => handlePageChange(currentPage - 1)}
@@ -237,25 +237,25 @@ export default function MemberActivityPage() {
   };
 
   return (
-    <div className="p-0 sm:p-4 md:p-6 max-w-[1500px] mx-auto space-y-6 animate-in fade-in duration-500">
+    <div className="p-2 sm:p-4 md:p-6 max-w-[1500px] mx-auto space-y-5 sm:space-y-6 animate-in fade-in duration-500">
       <div className="space-y-1">
-        <div className="flex items-center gap-2 text-slate-700 text-[13px] mb-1">
-          <Link href="/dashboard" className="hover:text-[#0064cb] transition-colors">Dashboard</Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-slate-600 font-medium">Guard Management</span>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-slate-600 font-medium">Member Activity</span>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-700 text-xs sm:text-[13px] mb-1">
+          <Link href="/dashboard" className="hover:text-[#0064cb] transition-colors whitespace-nowrap">Dashboard</Link>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-slate-600 font-medium whitespace-nowrap">Guard Management</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-slate-600 font-medium whitespace-nowrap">Member Activity</span>
         </div>
         <div className="flex items-center gap-3">
           <Link href="/dashboard" className="p-2 bg-white rounded-lg border border-slate-200 text-slate-700 hover:text-[#0064cb] transition-all">
             <ArrowLeft className="w-4 h-4" />
           </Link>
-          <h1 className="text-2xl font-bold text-slate-900">Member Activity</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900">Member Activity</h1>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex items-center gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5">
+        <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm flex items-center gap-3.5 sm:gap-4">
           <div className="w-12 h-12 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
             <Eye className="w-6 h-6" />
           </div>
@@ -265,7 +265,7 @@ export default function MemberActivityPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex items-center gap-4">
+        <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm flex items-center gap-3.5 sm:gap-4">
           <div className="w-12 h-12 rounded-full bg-green-50 text-green-600 flex items-center justify-center shrink-0">
             <UserCheck className="w-6 h-6" />
           </div>
@@ -275,7 +275,7 @@ export default function MemberActivityPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex items-center gap-4">
+        <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm flex items-center gap-3.5 sm:gap-4">
           <div className="w-12 h-12 rounded-full bg-red-50 text-red-600 flex items-center justify-center shrink-0">
             <UserX className="w-6 h-6" />
           </div>
@@ -296,15 +296,15 @@ export default function MemberActivityPage() {
       />
 
       {hasSearched && (
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col min-h-[500px]">
-          <div className="flex items-center justify-between mb-6 border-b border-slate-100 pb-4">
+        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-6 flex flex-col min-h-[320px] sm:min-h-[500px]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-5 sm:mb-6 border-b border-slate-100 pb-4">
             <div className="flex items-center gap-2">
               <CalendarClock className="w-5 h-5 text-[#0064cb]" />
               <h2 className="text-lg font-bold text-slate-800 tracking-tight">Activity Log</h2>
             </div>
 
             {(activities.length > 0 || filters.searchEmail) && (
-              <div className="relative w-64 animate-in fade-in zoom-in duration-300">
+              <div className="relative w-full sm:w-64 animate-in fade-in zoom-in duration-300">
                 <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <Input
                   type="text"

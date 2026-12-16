@@ -47,17 +47,17 @@ export default function Refused({ initialData, pagination }: { initialData: Reco
   }, [isPending, setIsFetching]);
 
   return (
-    <Card className="w-full h-[510px] border-border rounded-sm bg-card shadow-sm flex flex-col gap-2">
-      <CardHeader className="flex flex-row items-center justify-between px-7 py-2">
+    <Card className="w-full h-[460px] sm:h-[510px] border-border rounded-sm bg-card shadow-sm flex flex-col gap-2">
+      <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-0 px-4 sm:px-7 py-3 sm:py-2">
         <div className="flex items-center gap-2">
           <CardTitle className="text-[19px] font-bold shrink-0 text-red-500">Refused Shifts</CardTitle>
-          <span className="text-[19px] text-slate-900">
+          <span className="text-base sm:text-[19px] text-slate-900 whitespace-nowrap shrink-0">
             [ {total} ]
           </span>
         </div>
 
-        <div className="flex items-center gap-4 shrink-0">
-          <div className="relative w-[240px]">
+        <div className="flex items-center gap-2 sm:gap-4 w-full sm:w-auto shrink-0">
+          <div className="relative flex-1 sm:w-[240px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
               value={searchTerm}

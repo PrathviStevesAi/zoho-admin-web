@@ -107,7 +107,7 @@ function ServiceLogsSkeleton() {
         <div className="h-9 w-32 bg-slate-200 rounded-lg"></div>
       </div>
       <div className="w-full h-[104px] bg-slate-200 rounded-xl"></div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
         {Array.from({ length: 9 }).map((_, i) => (
           <div key={i} className="w-full h-[112px] bg-slate-200 rounded-xl"></div>
         ))}
@@ -234,7 +234,7 @@ export default function ServiceLogsClient({ initialData }: ServiceLogsClientProp
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 font-montserrat mb-0 flex items-center gap-2">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 font-montserrat mb-0 flex items-center gap-2">
             <Activity className="h-6 w-6 text-[#0064cb]" />
             Service Status
           </h1>
@@ -242,12 +242,12 @@ export default function ServiceLogsClient({ initialData }: ServiceLogsClientProp
             Monitor real-time status of core system services and third-party integrations.
           </p>
         </div>
-        <div className="flex items-center gap-3 self-start sm:self-center shrink-0">
+        <div className="flex items-center gap-3 w-full sm:w-auto self-start sm:self-center shrink-0">
           <Button
             onClick={() => handleRefresh(false)}
             disabled={isLoading}
             size="sm"
-            className="h-9 px-4 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg flex items-center gap-1.5 font-bold cursor-pointer transition-colors"
+            className="w-full sm:w-auto justify-center h-9 px-4 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg flex items-center gap-1.5 font-bold cursor-pointer transition-colors"
           >
             <RefreshCw className={cn("h-3.5 w-3.5", isLoading && "animate-spin")} />
             {isLoading ? "Refreshing..." : "Refresh Status"}
@@ -262,8 +262,8 @@ export default function ServiceLogsClient({ initialData }: ServiceLogsClientProp
             : "border-rose-200/80 bg-rose-50/10"
         )}
       >
-        <CardContent className="p-5 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
+        <CardContent className="p-4 sm:p-5 flex items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             <div
               className={cn(
                 "p-3 rounded-full flex items-center justify-center shadow-inner",
@@ -297,7 +297,7 @@ export default function ServiceLogsClient({ initialData }: ServiceLogsClientProp
         </CardContent>
       </Card>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
         {Object.entries(healthData?.services || {}).map(([key, serviceData]) => {
           const status = serviceData?.status || "healthy";
           const errorMsg = serviceData?.error;
@@ -341,7 +341,7 @@ export default function ServiceLogsClient({ initialData }: ServiceLogsClientProp
                     {status.toUpperCase()}
                   </div>
                 </div>
-                <div className="flex flex-row items-center justify-between gap-2">
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
                   <div className="space-y-0.5">
                     <h4 className="text-[15px] font-bold text-slate-800 tracking-tight leading-snug">
                       {meta.name}
@@ -395,7 +395,7 @@ export default function ServiceLogsClient({ initialData }: ServiceLogsClientProp
           if (!open) setShowInstructions(false);
         }}
       >
-        <DialogContent className="sm:max-w-xl p-0 gap-0 overflow-hidden">
+        <DialogContent className="w-[95vw] sm:max-w-xl p-0 gap-0 overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-100 bg-white">
             <DialogTitle className="text-xl">Generate Zoho Token</DialogTitle>
             <DialogDescription className="mt-1">

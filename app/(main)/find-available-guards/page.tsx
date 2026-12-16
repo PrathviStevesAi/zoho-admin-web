@@ -241,19 +241,19 @@ function FindAvailableGuardsContent() {
       : "United States");
 
   return (
-    <div className="p-4 md:p-6 max-w-[1600px] mx-auto space-y-6">
-      <div className="flex items-center gap-2 text-xs text-slate-500">
-        <Link href="/dashboard" className="hover:text-slate-800 transition-colors">
+    <div className="p-3 sm:p-4 md:p-6 max-w-[1600px] mx-auto space-y-4 sm:space-y-6">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <Link href="/dashboard" className="hover:text-slate-800 transition-colors whitespace-nowrap">
           Dashboard
         </Link>
-        <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-slate-700">Guard Management</span>
-        <ChevronRight className="w-3.5 h-3.5" />
-        <span className="font-semibold text-slate-900">Find Guards</span>
+        <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+        <span className="text-slate-700 whitespace-nowrap">Guard Management</span>
+        <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+        <span className="font-semibold text-slate-900 whitespace-nowrap">Find Guards</span>
       </div>
 
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2.5">
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2.5">
           <UserSearch className="w-6 h-6 text-[#0064cb]" />
           Find Guards
         </h1>

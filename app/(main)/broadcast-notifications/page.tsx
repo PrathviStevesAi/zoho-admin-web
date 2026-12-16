@@ -264,7 +264,7 @@ export default function BroadcastNotificationsPage() {
     selectedGuardIds.length > 0;
 
   return (
-    <div className="p-0 sm:p-4 md:p-6 max-w-[1500px] mx-auto space-y-6 sm:space-y-8 animate-in fade-in duration-500 font-sans">
+    <div className="p-1 sm:p-4 md:p-6 max-w-[1500px] mx-auto space-y-5 sm:space-y-8 animate-in fade-in duration-500 font-sans">
       <div className="space-y-1">
         <div className="flex items-center gap-2 text-slate-700 text-[13px] mb-1">
           <Link href="/dashboard" className="hover:text-[#0064cb] transition-colors">
@@ -282,7 +282,7 @@ export default function BroadcastNotificationsPage() {
               <ArrowLeft className="w-4 h-4" />
             </Link>
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">Blast Messages</h1>
+              <h1 className="text-xl sm:text-2xl font-bold text-slate-900">Blast Messages</h1>
               <p className="text-xs sm:text-sm text-slate-500 font-normal">
                 Send important announcements and updates to guards in real-time.
               </p>
@@ -293,7 +293,7 @@ export default function BroadcastNotificationsPage() {
         </div>
       </div>
 
-      <div className="flex items-center gap-8 border-b border-slate-200">
+      <div className="flex items-center gap-5 sm:gap-8 border-b border-slate-200">
         <button
           type="button"
           onClick={() => setActiveTab("compose")}
@@ -343,9 +343,9 @@ export default function BroadcastNotificationsPage() {
 
       {activeTab === "compose" && (
         <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
-          <div className="p-6 sm:p-8 space-y-8 w-full">
+          <div className="p-4 sm:p-8 space-y-6 sm:space-y-8 w-full">
             <div className="space-y-2.5">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-2">
                 <label
                   htmlFor="notification-message"
                   className="text-sm font-bold text-slate-900 block"
@@ -396,7 +396,7 @@ export default function BroadcastNotificationsPage() {
             </div>
 
             <div className="space-y-3">
-              <label className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <label className="text-sm font-bold text-slate-900 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                 Send Via{" "}
                 <span className="text-xs text-slate-500 font-normal">
                   (Select one or both)
@@ -407,7 +407,7 @@ export default function BroadcastNotificationsPage() {
                 <div
                   onClick={() => setSendViaInApp(!sendViaInApp)}
                   className={cn(
-                    "relative flex items-start gap-4 p-5 rounded-xl border-[1.5px] transition-all duration-200 cursor-pointer select-none",
+                    "relative flex items-start gap-3 sm:gap-4 p-4 sm:p-5 rounded-xl border-[1.5px] transition-all duration-200 cursor-pointer select-none",
                     sendViaInApp
                       ? "border-[#0064cb] bg-blue-50/20 shadow-xs"
                       : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/40"
@@ -455,7 +455,7 @@ export default function BroadcastNotificationsPage() {
                 <div
                   onClick={() => setSendViaSms(!sendViaSms)}
                   className={cn(
-                    "relative flex items-start gap-4 p-5 rounded-xl border-[1.5px] transition-all duration-200 cursor-pointer select-none",
+                    "relative flex items-start gap-3 sm:gap-4 p-4 sm:p-5 rounded-xl border-[1.5px] transition-all duration-200 cursor-pointer select-none",
                     sendViaSms
                       ? "border-[#0064cb] bg-blue-50/20 shadow-xs"
                       : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/40"
@@ -504,7 +504,7 @@ export default function BroadcastNotificationsPage() {
                 <div
                   onClick={() => setRecipientType("all")}
                   className={cn(
-                    "relative flex items-start gap-4 p-5 rounded-xl border-[1.5px] transition-all duration-200 cursor-pointer select-none",
+                    "relative flex items-start gap-3 sm:gap-4 p-4 sm:p-5 rounded-xl border-[1.5px] transition-all duration-200 cursor-pointer select-none",
                     recipientType === "all"
                       ? "border-[#0064cb] bg-blue-50/20 shadow-xs"
                       : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/40"
@@ -550,7 +550,7 @@ export default function BroadcastNotificationsPage() {
                     setIsSelectGuardsDialogOpen(true);
                   }}
                   className={cn(
-                    "relative flex items-start gap-4 p-5 rounded-xl border-[1.5px] transition-all duration-200 cursor-pointer select-none",
+                    "relative flex items-start gap-3 sm:gap-4 p-4 sm:p-5 rounded-xl border-[1.5px] transition-all duration-200 cursor-pointer select-none",
                     recipientType === "filter"
                       ? "border-[#0064cb] bg-blue-50/20 shadow-xs"
                       : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/40"
@@ -657,7 +657,7 @@ export default function BroadcastNotificationsPage() {
             )}
           </div>
 
-          <div className="bg-slate-50/70 border-t border-slate-100 px-6 sm:px-8 py-4.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div className="bg-slate-50/70 border-t border-slate-100 px-4 sm:px-8 py-4 sm:py-4.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <div className="text-xs text-slate-500 font-medium flex items-center gap-2">
               {sendViaInApp || sendViaSms ? (
                 <span className="inline-flex items-center gap-1.5 text-slate-700">
@@ -682,14 +682,14 @@ export default function BroadcastNotificationsPage() {
               )}
             </div>
 
-            <div className="flex items-center gap-3 justify-end">
+            <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 sm:justify-end">
               {hasFormContent && (
                 <Button
                   type="button"
                   variant="outline"
                   onClick={handleResetForm}
                   disabled={isSending}
-                  className="h-11 px-4 text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-lg cursor-pointer"
+                  className="w-full sm:w-auto h-11 px-4 text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-lg cursor-pointer justify-center"
                 >
                   <RotateCcw className="w-3.5 h-3.5 mr-1.5" />
                   Reset
@@ -704,7 +704,7 @@ export default function BroadcastNotificationsPage() {
                     type="button"
                     onClick={handleSend}
                     disabled={isSending || isOverLimit || isEstimatePending}
-                    className="h-11 px-6 bg-[#0064cb] hover:bg-[#0052ae] text-white font-semibold text-sm rounded-lg flex items-center gap-2 shadow-sm shadow-blue-500/20 active:scale-95 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full sm:w-auto h-11 px-6 bg-[#0064cb] hover:bg-[#0052ae] text-white font-semibold text-sm rounded-lg flex items-center justify-center gap-2 shadow-sm shadow-blue-500/20 active:scale-95 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isSending ? (
                       <>

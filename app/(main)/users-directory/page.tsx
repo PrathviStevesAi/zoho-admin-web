@@ -164,32 +164,32 @@ export default function StaffDirectoryPage() {
   }, [staff]);
 
   return (
-    <div className="p-0 sm:p-4 md:p-6 max-w-[1500px] mx-auto space-y-8 animate-in fade-in duration-500 font-sans">
+    <div className="p-2 sm:p-4 md:p-6 max-w-[1500px] mx-auto space-y-5 sm:space-y-8 animate-in fade-in duration-500 font-sans">
       <div className="space-y-1">
-        <div className="flex items-center gap-2 text-slate-700 text-[13px] mb-1">
-          <Link href="/dashboard" className="hover:text-[#0064cb] transition-colors">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-700 text-xs sm:text-[13px] mb-1">
+          <Link href="/dashboard" className="hover:text-[#0064cb] transition-colors whitespace-nowrap">
             Dashboard
           </Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-slate-700">User Directory</span>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-slate-600 font-medium">All Staff</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-slate-700 whitespace-nowrap">User Directory</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-slate-600 font-medium whitespace-nowrap">All Staff</span>
         </div>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-center gap-3">
             <Link
               href="/dashboard"
-              className="p-2 bg-white rounded-lg border border-slate-200 text-slate-700 hover:text-[#0064cb] transition-all"
+              className="p-2 bg-white rounded-lg border border-slate-200 text-slate-700 hover:text-[#0064cb] transition-all shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
-            <h1 className="text-2xl font-bold text-slate-900">All Staff Directory</h1>
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-900">All Staff Directory</h1>
           </div>
 
           {view !== "register" && (
             <button
               onClick={() => setView("register")}
-              className="h-[42px] bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg font-semibold shadow-md transition-all active:scale-95 px-5 whitespace-nowrap cursor-pointer flex items-center justify-center gap-2 w-fit"
+              className="w-full sm:w-fit h-[42px] bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg font-semibold shadow-md transition-all active:scale-95 px-5 whitespace-nowrap cursor-pointer flex items-center justify-center gap-2"
             >
               <UserPlus className="w-[18px] h-[18px]" />
               Add New Staff
@@ -204,10 +204,10 @@ export default function StaffDirectoryPage() {
         ) : (
           <div className="space-y-4">
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-              <div className="flex items-center gap-6 px-6 pt-4 border-b border-slate-100 overflow-x-auto">
+              <div className="flex items-center gap-3.5 sm:gap-6 px-4 sm:px-6 pt-4 border-b border-slate-100 overflow-x-auto sm:overflow-visible">
                 <button
                   onClick={() => setActiveTab("All Staff")}
-                  className={`cursor-pointer flex items-center gap-2 pb-3 px-1 border-b-2 font-semibold transition-all whitespace-nowrap ${activeTab === "All Staff"
+                  className={`cursor-pointer flex items-center gap-1.5 sm:gap-2 pb-3 px-1 border-b-2 text-xs sm:text-base font-semibold transition-all whitespace-nowrap ${activeTab === "All Staff"
                     ? "border-blue-600 text-blue-600"
                     : "border-transparent text-slate-500 hover:text-slate-700"
                     }`}
@@ -220,7 +220,7 @@ export default function StaffDirectoryPage() {
                 </button>
                 <button
                   onClick={() => setActiveTab("Admins")}
-                  className={`cursor-pointer flex items-center gap-2 pb-3 px-1 border-b-2 font-semibold transition-all whitespace-nowrap ${activeTab === "Admins"
+                  className={`cursor-pointer flex items-center gap-1.5 sm:gap-2 pb-3 px-1 border-b-2 text-xs sm:text-base font-semibold transition-all whitespace-nowrap ${activeTab === "Admins"
                     ? "border-blue-600 text-blue-600"
                     : "border-transparent text-slate-500 hover:text-slate-700"
                     }`}
@@ -233,7 +233,7 @@ export default function StaffDirectoryPage() {
                 </button>
                 <button
                   onClick={() => setActiveTab("Members")}
-                  className={`cursor-pointer flex items-center gap-2 pb-3 px-1 border-b-2 font-semibold transition-all whitespace-nowrap ${activeTab === "Members"
+                  className={`cursor-pointer flex items-center gap-1.5 sm:gap-2 pb-3 px-1 border-b-2 text-xs sm:text-base font-semibold transition-all whitespace-nowrap ${activeTab === "Members"
                     ? "border-blue-600 text-blue-600"
                     : "border-transparent text-slate-500 hover:text-slate-700"
                     }`}

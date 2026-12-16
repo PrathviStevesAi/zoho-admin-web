@@ -150,27 +150,27 @@ function CustomerDirectoryContent() {
   };
 
   return (
-    <div className="p-0 sm:p-4 md:p-6 max-w-[1500px] mx-auto space-y-8 animate-in fade-in duration-500">
+    <div className="p-2 sm:p-4 md:p-6 max-w-[1500px] mx-auto space-y-5 sm:space-y-8 animate-in fade-in duration-500">
       <div className="space-y-1">
-        <div className="flex items-center gap-2 text-slate-700 text-[13px] mb-1">
-          <Link href={returnTo || "/dashboard"} className="hover:text-[#0064cb] transition-colors">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-700 text-xs sm:text-[13px] mb-1">
+          <Link href={returnTo || "/dashboard"} className="hover:text-[#0064cb] transition-colors whitespace-nowrap">
             {returnTo === "/new-work-order" ? "New Work Order" : "Dashboard"}
           </Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-slate-700">Users Directory</span>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-slate-600 font-medium">Customers</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-slate-700 whitespace-nowrap">Users Directory</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-slate-600 font-medium whitespace-nowrap">Customers</span>
         </div>
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={handleBack}
-            className="p-2 bg-white rounded-lg border border-slate-200 text-slate-700 hover:text-[#0064cb] transition-all cursor-pointer"
+            className="p-2 bg-white rounded-lg border border-slate-200 text-slate-700 hover:text-[#0064cb] transition-all cursor-pointer shrink-0"
             title="Go back"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
-          <h1 className="text-2xl font-bold text-slate-900">Customers Directory</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900">Customers Directory</h1>
         </div>
       </div>
 
@@ -179,7 +179,7 @@ function CustomerDirectoryContent() {
           <CustomerRegistrationForm onBack={() => { setView("list"); loadCustomers(1); }} />
         ) : (
           <div>
-            <Card className="border-none shadow-xl rounded-2xl overflow-hidden bg-white min-h-[600px] flex flex-col !gap-0 !py-0">
+            <Card className="border-none shadow-xl rounded-2xl overflow-hidden bg-white min-h-[360px] sm:min-h-[600px] flex flex-col !gap-0 !py-0">
               <CardHeader className="p-4 sm:p-6 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600">
@@ -193,7 +193,7 @@ function CustomerDirectoryContent() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 w-full sm:w-auto mt-4 sm:mt-0">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
                   <div className="relative w-full sm:w-[260px]">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-700" />
                     <Input
@@ -205,7 +205,7 @@ function CustomerDirectoryContent() {
                   </div>
                   <Button
                     onClick={() => setView("register")}
-                    className="h-10 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg font-bold shadow-lg shadow-blue-200 transition-all active:scale-95 px-4 whitespace-nowrap cursor-pointer"
+                    className="w-full sm:w-auto justify-center h-10 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg font-bold shadow-lg shadow-blue-200 transition-all active:scale-95 px-4 whitespace-nowrap cursor-pointer"
                   >
                     <UserPlus className="w-4 h-4 mr-2" /> Add New Customer
                   </Button>

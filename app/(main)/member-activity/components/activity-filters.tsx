@@ -87,7 +87,7 @@ export function ActivityFilters({ filters, setFilters, onSearch, onReset, loadin
             value={filters.memberEmail} 
             onValueChange={(val) => setFilters(prev => ({ ...prev, memberEmail: val }))}
           >
-            <SelectTrigger className="bg-slate-50 border-slate-200 focus:ring-[#0064cb]/20 h-10">
+            <SelectTrigger className="w-full bg-slate-50 border-slate-200 focus:ring-[#0064cb]/20 h-10">
               <SelectValue placeholder="Select Member" />
             </SelectTrigger>
             <SelectContent>
@@ -111,7 +111,7 @@ export function ActivityFilters({ filters, setFilters, onSearch, onReset, loadin
             value={filters.status} 
             onValueChange={(val) => setFilters(prev => ({ ...prev, status: val }))}
           >
-            <SelectTrigger className="bg-slate-50 border-slate-200 focus:ring-[#0064cb]/20 h-10">
+            <SelectTrigger className="w-full bg-slate-50 border-slate-200 focus:ring-[#0064cb]/20 h-10">
               <SelectValue placeholder="Select status" />
             </SelectTrigger>
             <SelectContent>
@@ -129,7 +129,7 @@ export function ActivityFilters({ filters, setFilters, onSearch, onReset, loadin
             value={filters.dateFilter} 
             onValueChange={(val) => setFilters(prev => ({ ...prev, dateFilter: val }))}
           >
-            <SelectTrigger className="bg-slate-50 border-slate-200 focus:ring-[#0064cb]/20 h-10">
+            <SelectTrigger className="w-full bg-slate-50 border-slate-200 focus:ring-[#0064cb]/20 h-10">
               <SelectValue placeholder="Select date" />
             </SelectTrigger>
             <SelectContent>

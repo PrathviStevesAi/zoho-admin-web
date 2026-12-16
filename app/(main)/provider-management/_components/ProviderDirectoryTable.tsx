@@ -123,25 +123,25 @@ export function ProviderDirectoryTable({ type }: ProviderDirectoryTableProps) {
   }
 
   return (
-    <div className="p-0 sm:p-4 md:p-6 max-w-[1500px] mx-auto space-y-8 animate-in fade-in duration-500">
+    <div className="p-2 sm:p-4 md:p-6 max-w-[1500px] mx-auto space-y-5 sm:space-y-8 animate-in fade-in duration-500">
       <div className="space-y-1">
-        <div className="flex items-center gap-2 text-slate-700 text-[13px] mb-1">
-          <Link href="/dashboard" className="hover:text-[#0064cb] transition-colors">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-700 text-xs sm:text-[13px] mb-1">
+          <Link href="/dashboard" className="hover:text-[#0064cb] transition-colors whitespace-nowrap">
             Dashboard
           </Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-slate-700">Provider Management</span>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-slate-600 font-medium">{config.breadcrumbLabel}</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-slate-700 whitespace-nowrap">Provider Management</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-slate-600 font-medium whitespace-nowrap">{config.breadcrumbLabel}</span>
         </div>
         <div className="flex items-center gap-3">
           <Link
             href="/dashboard"
-            className="p-2 bg-white rounded-lg border border-slate-200 text-slate-700 hover:text-[#0064cb] transition-all"
+            className="p-2 bg-white rounded-lg border border-slate-200 text-slate-700 hover:text-[#0064cb] transition-all shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
-          <h1 className="text-2xl font-bold text-slate-900">{config.directoryTitle}</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900">{config.directoryTitle}</h1>
         </div>
       </div>
 
@@ -162,10 +162,10 @@ export function ProviderDirectoryTable({ type }: ProviderDirectoryTableProps) {
               </div>
             </div>
 
-            <div className="flex items-center gap-4 w-full sm:w-auto mt-4 sm:mt-0">
+            <div className="flex items-center gap-4 w-full sm:w-auto">
               <Button
                 onClick={() => setView("register")}
-                className="h-10 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-md font-bold shadow-md shadow-blue-200 transition-all active:scale-95 px-4 whitespace-nowrap cursor-pointer"
+                className="w-full sm:w-auto justify-center h-10 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-md font-bold shadow-md shadow-blue-200 transition-all active:scale-95 px-4 whitespace-nowrap cursor-pointer"
               >
                 <Plus className="w-4 h-4 mr-2" /> {config.addLabel}
               </Button>

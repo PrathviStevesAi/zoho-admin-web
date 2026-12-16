@@ -56,7 +56,7 @@ export function SmsBalanceCard({ refreshTrigger, onErrorChange }: SmsBalanceCard
   const currency = balanceData?.currency || "USD";
 
   return (
-    <div className="bg-white rounded-lg border border-slate-200/90 shadow-2xs px-3.5 py-2 sm:px-4 sm:py-2.5 flex items-center gap-3.5 sm:gap-4 w-fit">
+    <div className="bg-white rounded-lg border border-slate-200/90 shadow-2xs px-3.5 py-2.5 sm:px-4 sm:py-2.5 flex items-center justify-between sm:justify-start gap-3 sm:gap-4 w-full sm:w-fit">
       <div className="flex items-center gap-3">
         <div className="w-9 h-9 rounded-md bg-blue-50/90 border border-blue-100 flex items-center justify-center text-[#0064cb] shrink-0">
           <Wallet className="w-4.5 h-4.5 text-[#0064cb]" strokeWidth={2} />

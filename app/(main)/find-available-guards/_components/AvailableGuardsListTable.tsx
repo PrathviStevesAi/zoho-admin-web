@@ -122,7 +122,7 @@ export function AvailableGuardsListTable({
 
   return (
     <div className="bg-white">
-      <div className="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="px-4 sm:px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-0.5">
           <h4 className="text-sm font-bold text-slate-900">
             Guards ({allGuards.length} found)
@@ -138,7 +138,7 @@ export function AvailableGuardsListTable({
           size="sm"
           disabled={allGuards.length === 0}
           onClick={handleExport}
-          className="h-9 px-3.5 border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-50 rounded-lg text-xs font-semibold flex items-center gap-2 cursor-pointer shadow-2xs transition-all disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+          className="w-full sm:w-auto justify-center h-9 px-3.5 border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-50 rounded-lg text-xs font-semibold flex items-center gap-2 cursor-pointer shadow-2xs transition-all disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
           title="Export guards to Excel"
         >
           <Download className="w-4 h-4 text-emerald-600" />

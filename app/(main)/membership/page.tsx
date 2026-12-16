@@ -369,27 +369,27 @@ export default function MembershipPage() {
   }
 
   return (
-    <div className="p-0 sm:p-4 md:p-6 max-w-[1500px] mx-auto space-y-6 animate-in fade-in duration-500">
+    <div className="p-2 sm:p-4 md:p-6 max-w-[1500px] mx-auto space-y-5 sm:space-y-6 animate-in fade-in duration-500">
       <div className="space-y-1">
-        <div className="flex items-center gap-2 text-slate-700 text-[13px] mb-1">
-          <Link href="/dashboard" className="hover:text-[#0064cb] transition-colors">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-700 text-xs sm:text-[13px] mb-1">
+          <Link href="/dashboard" className="hover:text-[#0064cb] transition-colors whitespace-nowrap">
             Dashboard
           </Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-slate-700">User Management</span>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-slate-600 font-medium">Membership</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-slate-700 whitespace-nowrap">User Management</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-slate-600 font-medium whitespace-nowrap">Membership</span>
         </div>
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-center gap-3">
             <Link
               href="/dashboard"
-              className="p-2 bg-white rounded-lg border border-slate-200 text-slate-700 hover:text-[#0064cb] transition-all"
+              className="p-2 bg-white rounded-lg border border-slate-200 text-slate-700 hover:text-[#0064cb] transition-all shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">Membership & Benefits</h1>
+              <h1 className="text-xl sm:text-2xl font-bold text-slate-900">Membership & Benefits</h1>
               <p className="text-xs text-slate-800 font-medium mt-0.5">
                 Manage guard benefits and memberships
               </p>
@@ -398,7 +398,7 @@ export default function MembershipPage() {
 
           <Button
             onClick={handleOpenAdd}
-            className="h-10 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg font-bold shadow-lg shadow-blue-200 transition-all active:scale-95 px-4 whitespace-nowrap cursor-pointer"
+            className="w-full sm:w-auto justify-center h-10 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg font-bold shadow-lg shadow-blue-200 transition-all active:scale-95 px-4 whitespace-nowrap cursor-pointer"
           >
             <Plus className="w-4 h-4 mr-2" /> Add Benefit
           </Button>
@@ -407,11 +407,11 @@ export default function MembershipPage() {
 
       <div className="w-full">
         <Card className="border-none shadow-xl rounded-2xl overflow-hidden bg-white flex flex-col !gap-0 !py-0">
-          <div className="flex items-center gap-6 px-6 pt-5 border-b border-slate-100">
+          <div className="flex items-center gap-4 sm:gap-6 px-4 sm:px-6 pt-4 sm:pt-5 border-b border-slate-100 overflow-x-auto sm:overflow-visible">
             <button
               onClick={() => setActiveTab("all")}
               className={cn(
-                "pb-3 text-sm font-semibold transition-all relative cursor-pointer",
+                "pb-3 text-xs sm:text-sm font-semibold transition-all relative cursor-pointer whitespace-nowrap shrink-0",
                 activeTab === "all"
                   ? "text-[#0064cb] border-b-2 border-[#0064cb]"
                   : "text-slate-500 hover:text-slate-800"
@@ -422,7 +422,7 @@ export default function MembershipPage() {
             <button
               onClick={() => setActiveTab("active")}
               className={cn(
-                "pb-3 text-sm font-semibold transition-all relative cursor-pointer",
+                "pb-3 text-xs sm:text-sm font-semibold transition-all relative cursor-pointer whitespace-nowrap shrink-0",
                 activeTab === "active"
                   ? "text-[#0064cb] border-b-2 border-[#0064cb]"
                   : "text-slate-500 hover:text-slate-800"
@@ -433,7 +433,7 @@ export default function MembershipPage() {
             <button
               onClick={() => setActiveTab("inactive")}
               className={cn(
-                "pb-3 text-sm font-semibold transition-all relative cursor-pointer",
+                "pb-3 text-xs sm:text-sm font-semibold transition-all relative cursor-pointer whitespace-nowrap shrink-0",
                 activeTab === "inactive"
                   ? "text-[#0064cb] border-b-2 border-[#0064cb]"
                   : "text-slate-500 hover:text-slate-800"
@@ -444,7 +444,7 @@ export default function MembershipPage() {
             <button
               onClick={() => setActiveTab("expired")}
               className={cn(
-                "pb-3 text-sm font-semibold transition-all relative cursor-pointer",
+                "pb-3 text-xs sm:text-sm font-semibold transition-all relative cursor-pointer whitespace-nowrap shrink-0",
                 activeTab === "expired"
                   ? "text-[#0064cb] border-b-2 border-[#0064cb]"
                   : "text-slate-500 hover:text-slate-800"
@@ -468,7 +468,7 @@ export default function MembershipPage() {
 
             <div className="w-full sm:w-56">
               <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger className="h-10 bg-slate-50 border-slate-200 rounded-xl focus:ring-[#0064cb]/10 focus:border-[#0064cb] transition-all text-xs font-medium text-slate-800">
+                <SelectTrigger className="w-full h-10 bg-slate-50 border-slate-200 rounded-xl focus:ring-[#0064cb]/10 focus:border-[#0064cb] transition-all text-xs font-medium text-slate-800">
                   <SelectValue placeholder="All Categories" />
                 </SelectTrigger>
                 <SelectContent>

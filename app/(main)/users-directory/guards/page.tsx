@@ -296,20 +296,20 @@ export default function GuardDirectoryPage() {
   };
 
   return (
-    <div className="p-0 sm:p-4 md:p-6 max-w-[1500px] mx-auto space-y-8 animate-in fade-in duration-500">
+    <div className="p-2 sm:p-4 md:p-6 max-w-[1500px] mx-auto space-y-5 sm:space-y-8 animate-in fade-in duration-500">
       <div className="space-y-1">
-        <div className="flex items-center gap-2 text-slate-700 text-[13px] mb-1">
-          <Link href="/dashboard" className="hover:text-[#0064cb] transition-colors">Dashboard</Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-slate-700">Users Directory</span>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-slate-600 font-medium">Guards</span>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-700 text-xs sm:text-[13px] mb-1">
+          <Link href="/dashboard" className="hover:text-[#0064cb] transition-colors whitespace-nowrap">Dashboard</Link>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-slate-700 whitespace-nowrap">Users Directory</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-slate-600 font-medium whitespace-nowrap">Guards</span>
         </div>
         <div className="flex items-center gap-3">
-          <Link href="/dashboard" className="p-2 bg-white rounded-lg border border-slate-200 text-slate-700 hover:text-[#0064cb] transition-all">
+          <Link href="/dashboard" className="p-2 bg-white rounded-lg border border-slate-200 text-slate-700 hover:text-[#0064cb] transition-all shrink-0">
             <ArrowLeft className="w-4 h-4" />
           </Link>
-          <h1 className="text-2xl font-bold text-slate-900">Guards Directory</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900">Guards Directory</h1>
         </div>
       </div>
 
@@ -325,7 +325,7 @@ export default function GuardDirectoryPage() {
           />
         ) : (
           <div>
-            <Card className="border-none shadow-xl rounded-2xl overflow-hidden bg-white min-h-[600px] flex flex-col !gap-0 !py-0">
+            <Card className="border-none shadow-xl rounded-2xl overflow-hidden bg-white min-h-[360px] sm:min-h-[600px] flex flex-col !gap-0 !py-0">
               <CardHeader className="relative p-4 sm:p-6 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600">
@@ -363,13 +363,13 @@ export default function GuardDirectoryPage() {
                   </div>
                 )}
 
-                <div className="flex items-center gap-3 w-full sm:w-auto mt-4 sm:mt-0">
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
                   {isFilterActive && (
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={handleResetFilters}
-                      className="h-10 px-3 text-xs font-semibold rounded-xl text-slate-600 hover:text-red-600 hover:border-red-200 cursor-pointer flex items-center gap-1.5"
+                      className="flex-1 sm:flex-initial justify-center h-10 px-3 text-xs font-semibold rounded-xl text-slate-600 hover:text-red-600 hover:border-red-200 cursor-pointer flex items-center gap-1.5"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>Reset Filters</span>
@@ -377,7 +377,7 @@ export default function GuardDirectoryPage() {
                   )}
                   <Button
                     onClick={() => setView("register")}
-                    className="h-10 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg font-bold shadow-lg shadow-blue-200 transition-all active:scale-95 px-4 whitespace-nowrap cursor-pointer"
+                    className="flex-1 sm:flex-initial justify-center h-10 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-lg font-bold shadow-lg shadow-blue-200 transition-all active:scale-95 px-4 whitespace-nowrap cursor-pointer"
                   >
                     <UserPlus className="w-4 h-4 mr-2" /> Add New Guard
                   </Button>

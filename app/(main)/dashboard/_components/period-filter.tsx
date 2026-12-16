@@ -75,8 +75,8 @@ export function PeriodFilter() {
     return (
         <div className="flex flex-col md:flex-row items-start md:items-end gap-3 w-full sm:w-auto">
             {isCustom && (
-                <div className="flex items-center gap-2 animate-in fade-in slide-in-from-right-2 duration-300 w-full sm:w-auto">
-                    <div className="flex flex-col gap-1 w-full sm:w-auto">
+                <div className="flex flex-wrap sm:flex-nowrap items-end gap-2 animate-in fade-in slide-in-from-right-2 duration-300 w-full sm:w-auto">
+                    <div className="flex flex-col gap-1 flex-1 min-w-[130px] sm:w-auto sm:flex-none">
                         <span className="text-[10px] font-bold text-slate-700 uppercase tracking-tight ml-1">From</span>
                         <Input
                             type="date"
@@ -86,7 +86,7 @@ export function PeriodFilter() {
                             className="h-[42px] w-full sm:w-[140px] bg-card border-border rounded-sm text-xs font-medium"
                         />
                     </div>
-                    <div className="flex flex-col gap-1 w-full sm:w-auto">
+                    <div className="flex flex-col gap-1 flex-1 min-w-[130px] sm:w-auto sm:flex-none">
                         <span className="text-[10px] font-bold text-slate-700 uppercase tracking-tight ml-1">To</span>
                         <Input
                             type="date"
@@ -100,7 +100,7 @@ export function PeriodFilter() {
                         size="sm"
                         onClick={handleApplyCustom}
                         disabled={isPending}
-                        className="cursor-pointer h-[42px] mt-5 px-3 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs rounded-sm transition-all"
+                        className="cursor-pointer h-[42px] sm:mt-5 px-3 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs rounded-sm transition-all"
                     >
                         Apply
                     </Button>
@@ -112,7 +112,7 @@ export function PeriodFilter() {
                             setIsCustom(false);
                             handlePeriodChange("all_time");
                         }}
-                        className="h-[42px] w-9 mt-5 text-slate-700 hover:text-slate-600"
+                        className="h-[42px] w-9 sm:mt-5 text-slate-700 hover:text-slate-600"
                     >
                         <X className="h-4 w-4" />
                     </Button>
