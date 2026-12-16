@@ -338,9 +338,9 @@ export function CustomerRegistrationForm({ onBack }: { onBack: () => void }) {
 
   return (
     <div className="max-w-[1400px] mx-auto animate-in fade-in duration-300">
-      <div className="flex items-center justify-between bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 mb-6">
-        <h2 className="text-xl font-bold text-slate-800 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#0064cb]/10 flex items-center justify-center text-[#0064cb]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 mb-5 sm:mb-6">
+        <h2 className="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-[#0064cb]/10 flex items-center justify-center text-[#0064cb] shrink-0">
             <UserPlus className="w-5 h-5" />
           </div>
           Register New Customer
@@ -349,7 +349,7 @@ export function CustomerRegistrationForm({ onBack }: { onBack: () => void }) {
           type="button"
           variant="outline"
           onClick={onBack}
-          className="cursor-pointer border-slate-200 text-slate-700 hover:bg-slate-100 rounded-lg"
+          className="w-full sm:w-auto justify-center cursor-pointer border-slate-200 text-slate-700 hover:bg-slate-100 rounded-lg"
         >
           <ArrowLeft className="w-4 h-4 mr-2" /> Back to Customer List
         </Button>
@@ -841,7 +841,7 @@ export function CustomerRegistrationForm({ onBack }: { onBack: () => void }) {
               <Button
                 type="submit"
                 disabled={isRegistering || !isEmailVerified || isVerifyingEmail}
-                className="cursor-pointer h-12 px-12 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-xl font-bold shadow-lg shadow-blue-200 transition-all active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed text-base"
+                className="w-full sm:w-auto cursor-pointer h-12 px-8 sm:px-12 bg-[#0064cb] hover:bg-[#0052ae] text-white rounded-xl font-bold shadow-lg shadow-blue-200 transition-all active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed text-base"
               >
                 {isRegistering ? (
                   <div className="flex items-center gap-2">

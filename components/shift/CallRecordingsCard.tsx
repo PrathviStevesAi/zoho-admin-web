@@ -79,14 +79,14 @@ export function CallRecordingsCard({ isOpen, onClose, shift }: CallRecordingsCar
 
   return (
     <Card className="mb-6 p-0 border-0 shadow-lg shadow-slate-200/50 rounded-2xl overflow-hidden bg-white animate-in slide-in-from-top-4 duration-500 fade-in">
-      <div className="p-5 sm:p-6 pb-4 border-b bg-slate-50/80 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-100/50 flex items-center justify-center">
-            <Activity className="w-5 h-5 text-[#0064cb]" />
+      <div className="p-4 sm:p-6 pb-4 border-b bg-slate-50/80 flex items-start sm:items-center justify-between gap-2">
+        <div className="flex items-start sm:items-center gap-3 min-w-0">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-100/50 flex items-center justify-center shrink-0">
+            <Activity className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-[#0064cb]" />
           </div>
-          <div>
-            <h3 className="text-xl font-bold text-slate-800">Call Recordings</h3>
-            <p className="text-sm text-slate-500 mt-0.5">
+          <div className="min-w-0">
+            <h3 className="text-lg sm:text-xl font-bold text-slate-800">Call Recordings</h3>
+            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
               View and listen to all recorded calls between customers, guards and FastGuard staff.
             </p>
           </div>
@@ -94,7 +94,7 @@ export function CallRecordingsCard({ isOpen, onClose, shift }: CallRecordingsCar
         <Button
           variant="ghost"
           size="icon"
-          className="text-slate-400 hover:text-slate-600 hover:bg-slate-200/50 rounded-full h-8 w-8"
+          className="text-slate-400 hover:text-slate-600 hover:bg-slate-200/50 rounded-full h-8 w-8 shrink-0"
           onClick={onClose}
         >
           <X className="w-4 h-4" />
@@ -127,14 +127,14 @@ export function CallRecordingsCard({ isOpen, onClose, shift }: CallRecordingsCar
                 ) : (
                   recordings.map((rec, idx) => (
                     <tr key={rec.id} className="hover:bg-slate-50/50 transition-colors">
-                      <td className="px-6 py-4 font-medium text-slate-700">{idx + 1}</td>
-                      <td className="px-6 py-4 text-slate-600 font-medium">{formatCallType(rec.call_type)}</td>
-                      <td className="px-6 py-4 font-medium text-slate-800">{rec.call_by || "-"}</td>
-                      <td className="px-6 py-4 text-slate-600">{rec.call_to || "-"}</td>
-                      <td className="px-6 py-4 text-slate-600">
+                      <td className="px-4 sm:px-6 py-3.5 sm:py-4 font-medium text-slate-700 whitespace-nowrap">{idx + 1}</td>
+                      <td className="px-4 sm:px-6 py-3.5 sm:py-4 text-slate-600 font-medium whitespace-nowrap">{formatCallType(rec.call_type)}</td>
+                      <td className="px-4 sm:px-6 py-3.5 sm:py-4 font-medium text-slate-800 whitespace-nowrap">{rec.call_by || "-"}</td>
+                      <td className="px-4 sm:px-6 py-3.5 sm:py-4 text-slate-600 whitespace-nowrap">{rec.call_to || "-"}</td>
+                      <td className="px-4 sm:px-6 py-3.5 sm:py-4 text-slate-600 whitespace-nowrap">
                         {rec.call_time ? formatDateTime(rec.call_time) : "-"}
                       </td>
-                      <td className="px-6 py-4 text-slate-600 font-medium">{formatDuration(rec.duration)}</td>
+                      <td className="px-4 sm:px-6 py-3.5 sm:py-4 text-slate-600 font-medium whitespace-nowrap">{formatDuration(rec.duration)}</td>
                       <td className="px-6 py-4">
                         {rec.status === "connected" ? (
                           <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-700">

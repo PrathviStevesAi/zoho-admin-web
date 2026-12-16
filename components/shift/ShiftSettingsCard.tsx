@@ -60,12 +60,12 @@ export function ShiftSettingsCard({
   };
 
   return (
-    <Card className="border-slate-200 shadow-sm rounded-xl bg-white mb-6 p-6">
-      <div className="border-b border-slate-100 pb-4 mb-6">
+    <Card className="border-slate-200 shadow-sm rounded-xl bg-white mb-6 p-4 sm:p-6">
+      <div className="border-b border-slate-100 pb-3 sm:pb-4 mb-4 sm:mb-6">
         <h2 className="text-lg font-bold text-slate-800">Shift Settings</h2>
         <p className="text-xs text-slate-500 mt-1">Configure intervals, break durations and limits for this shift.</p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
         <div className="space-y-1.5">
           <Label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">Create Checkpoint Interval</Label>
           <select
@@ -150,19 +150,19 @@ export function ShiftSettingsCard({
           </select>
         </div>
       </div>
-      <div className="mt-6 pt-6 border-t border-slate-100 flex items-center justify-end gap-3">
+      <div className="mt-6 pt-5 sm:pt-6 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-2.5 sm:gap-3">
         <Button
           type="button"
           variant="outline"
           onClick={onClose}
-          className="h-11 px-8 rounded-lg font-bold text-slate-800 hover:bg-slate-50 border-slate-200 transition-all active:scale-95 cursor-pointer"
+          className="w-full sm:w-auto h-11 px-6 sm:px-8 rounded-lg font-bold text-slate-800 hover:bg-slate-50 border-slate-200 transition-all active:scale-95 cursor-pointer"
         >
           Cancel
         </Button>
         <Button
           onClick={handleSave}
           disabled={isSaving}
-          className="h-11 px-8 rounded-lg font-bold bg-[#0064cb] hover:bg-[#0052ae] text-white shadow-lg shadow-[#0064cb]/20 transition-all active:scale-95 flex gap-2 cursor-pointer"
+          className="w-full sm:w-auto h-11 px-6 sm:px-8 rounded-lg font-bold bg-[#0064cb] hover:bg-[#0052ae] text-white shadow-lg shadow-[#0064cb]/20 transition-all active:scale-95 flex justify-center gap-2 cursor-pointer"
         >
           {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : "Save Settings"}
         </Button>

@@ -254,12 +254,12 @@ export function ShiftModule({
       <div className="space-y-6 animate-in slide-in-from-bottom-4 duration-500">
         <Card className="border-slate-200 shadow-sm overflow-hidden rounded-xl bg-white">
           <CardContent className="p-0">
-            <div className="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="px-4 sm:px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <h2 className="text-xl font-bold text-slate-900">Shift Schedule</h2>
-                <p className="text-slate-600 text-sm">View and manage all scheduled shifts for this invoice.</p>
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900">Shift Schedule</h2>
+                <p className="text-slate-600 text-xs sm:text-sm">View and manage all scheduled shifts for this invoice.</p>
               </div>
-              <div className="flex items-center gap-3 justify-start sm:justify-end shrink-0">
+              <div className="flex items-center gap-3 w-full sm:w-auto justify-start sm:justify-end shrink-0">
                 {selectedShiftIds && selectedShiftIds.length > 0 ? (
                   <Button
                     onClick={onBulkDelete}
@@ -274,13 +274,13 @@ export function ShiftModule({
                     <Button
                       variant="outline"
                       onClick={onBack}
-                      className="h-10 px-6 rounded-lg font-bold text-slate-600 border-slate-200 hover:bg-slate-50 transition-all cursor-pointer"
+                      className="flex-1 sm:flex-initial h-10 px-6 rounded-lg font-bold text-slate-600 border-slate-200 hover:bg-slate-50 transition-all cursor-pointer"
                     >
                       Back
                     </Button>
                     <Button
                       onClick={onAdd}
-                      className="h-10 px-6 rounded-lg font-bold text-white bg-[#0064cb] hover:bg-[#0052ae] shadow-md shadow-[#0064cb]/10 transition-all cursor-pointer flex gap-2 items-center"
+                      className="flex-1 sm:flex-initial h-10 px-6 rounded-lg font-bold text-white bg-[#0064cb] hover:bg-[#0052ae] shadow-md shadow-[#0064cb]/10 transition-all cursor-pointer flex justify-center gap-2 items-center"
                     >
                       <Plus className="w-4 h-4" />
                       Add
@@ -290,10 +290,10 @@ export function ShiftModule({
               </div>
             </div>
 
-            <div className="p-6">
+            <div className="p-4 sm:p-6">
               <div className="border border-slate-100 rounded-lg overflow-hidden w-full">
                 <div className="overflow-x-auto custom-scrollbar">
-                  <Table className="min-w-[650px] md:min-w-full">
+                  <Table className={shifts.length > 0 || isLoading ? "min-w-[650px] md:min-w-full" : "w-full"}>
                     <TableHeader className="bg-slate-50/50">
                       <TableRow className="hover:bg-transparent border-slate-100">
                         <TableHead className="w-12 py-4 px-4 text-center">

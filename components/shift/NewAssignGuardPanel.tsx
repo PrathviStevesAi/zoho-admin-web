@@ -228,15 +228,15 @@ export function NewAssignGuardPanel({ onSelect, onClose, assigningGuardId, isRea
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      <div className="px-6 py-5 flex justify-between items-center">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <h2 className="text-xl font-bold text-[#0f172a]">
+      <div className="px-4 sm:px-6 py-4 sm:py-5 flex justify-between items-start sm:items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 min-w-0">
+          <h2 className="text-lg sm:text-xl font-bold text-[#0f172a]">
             {isReassign
               ? (assignRole === "standby_guard" ? "Re-Assign Standby Guard" : "Re-Assign Lead Guard")
               : (assignRole === "standby_guard" ? "Select Standby Guard" : "Select Lead Guard")}
           </h2>
           {selectedPersonnel && (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-[#0064cb] border border-blue-200">
+            <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-2.5 py-1 sm:py-0.5 rounded-lg sm:rounded-full text-[11px] sm:text-xs font-semibold bg-blue-50 text-[#0064cb] border border-blue-200 max-w-full">
               <span className="text-slate-500 font-normal">Provider:</span>
               <span className="font-bold">{selectedPersonnel.name}</span>
               <span className="text-[10px] text-slate-400">({selectedPersonnel.categoryLabel || selectedPersonnel.category})</span>
@@ -245,13 +245,13 @@ export function NewAssignGuardPanel({ onSelect, onClose, assigningGuardId, isRea
         </div>
         <button
           onClick={handleClose}
-          className="p-1 text-slate-500 hover:text-slate-800 transition-colors"
+          className="p-1 text-slate-500 hover:text-slate-800 transition-colors shrink-0"
         >
           <X className="w-5 h-5" />
         </button>
       </div>
 
-      <div className="px-6 pb-4 border-b border-slate-100 space-y-3">
+      <div className="px-4 sm:px-6 pb-4 border-b border-slate-100 space-y-3">
         {isReassign ? (
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
             <div className="space-y-1.5 md:col-span-6 w-full">
@@ -488,9 +488,9 @@ export function NewAssignGuardPanel({ onSelect, onClose, assigningGuardId, isRea
         </div>
       </div>
 
-      <div className="px-6 pb-4 space-y-2.5">
-        <div className="border border-slate-200 rounded-lg overflow-hidden flex flex-col min-h-[300px] bg-white shadow-sm">
-          <Table className="border-collapse min-w-[1200px]" scrollbarClass="custom-scrollbar-visible">
+      <div className="px-4 sm:px-6 pb-4 space-y-2.5">
+        <div className="border border-slate-200 rounded-lg overflow-hidden flex flex-col min-h-[240px] sm:min-h-[300px] bg-white shadow-sm">
+          <Table className={guards.length > 0 || isLoadingGuards ? "border-collapse min-w-[1200px]" : "border-collapse w-full"} scrollbarClass="custom-scrollbar-visible">
             <TableHeader className="bg-white sticky top-0 z-20">
               <TableRow className="hover:bg-transparent border-b border-slate-100">
                 <TableHead className="w-[140px] py-4 px-6 text-[11px] font-bold text-slate-700 uppercase tracking-wider border-r border-slate-100">ACTION</TableHead>

@@ -111,8 +111,8 @@ export function AvailableGuardsMatrixView({
 
   return (
     <div>
-      <div className="px-6 pt-6 pb-4 border-b border-slate-100 bg-white">
-        <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+      <div className="px-4 sm:px-6 pt-5 sm:pt-6 pb-4 border-b border-slate-100 bg-white">
+        <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
           Available Guards List
         </h1>
         <p className="text-sm text-slate-500 mt-1 font-normal">
@@ -120,7 +120,7 @@ export function AvailableGuardsMatrixView({
         </p>
       </div>
 
-      <div className="p-6">
+      <div className="p-4 sm:p-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end mb-6">
           <div className="md:col-span-6 relative" ref={shiftDropdownRef}>
             <label className="block text-xs font-bold text-slate-800 mb-1.5">
@@ -323,7 +323,7 @@ export function AvailableGuardsMatrixView({
 
         <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
           <div className="overflow-x-auto custom-scrollbar w-full">
-            <Table className="min-w-[850px] md:min-w-full">
+            <Table className={cn(matrixGuards.length > 0 || isMatrixLoading ? "min-w-[850px] md:min-w-full" : "w-full")}>
               <TableHeader className="bg-slate-50/50">
                 <TableRow className="hover:bg-transparent border-slate-100">
                   <TableHead className="text-[11px] font-bold text-slate-900 uppercase py-3.5 px-4">
@@ -454,7 +454,7 @@ export function AvailableGuardsMatrixView({
                   <TableRow>
                     <TableCell
                       colSpan={2 + displayedShiftNos.length}
-                      className="py-10 text-center text-slate-600 font-medium"
+                      className="py-10 px-4 text-center text-xs sm:text-sm text-slate-600 font-medium whitespace-normal"
                     >
                       {!hasMatrixSearched
                         ? 'Click "Search" to view available guards for the selected shift(s).'
@@ -466,7 +466,7 @@ export function AvailableGuardsMatrixView({
             </Table>
           </div>
 
-          <div className="border-t border-slate-100 px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4 bg-white">
+          <div className="border-t border-slate-100 px-4 sm:px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 bg-white">
             <div className="text-xs text-slate-500 font-medium">
               {isMatrixLoading ? (
                 <Skeleton className="h-4 w-40 bg-slate-200 rounded" />
@@ -475,7 +475,7 @@ export function AvailableGuardsMatrixView({
               )}
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5">
               <Button
                 variant="outline"
                 size="sm"

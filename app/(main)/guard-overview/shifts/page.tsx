@@ -207,32 +207,32 @@ function GuardShiftsContent() {
   return (
     <div className="p-0 sm:p-4 md:p-6 max-w-[1500px] mx-auto space-y-8 animate-in fade-in duration-500">
       <div className="space-y-1">
-        <div className="flex items-center gap-2 text-slate-700 text-[13px] mb-1">
-          <Link href="/dashboard" className="hover:text-[#0064cb] transition-colors">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-700 text-xs sm:text-[13px] mb-1">
+          <Link href="/dashboard" className="hover:text-[#0064cb] transition-colors whitespace-nowrap">
             Dashboard
           </Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <Link href="/users-directory/guards" className="hover:text-[#0064cb] transition-colors">
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          <Link href="/users-directory/guards" className="hover:text-[#0064cb] transition-colors whitespace-nowrap">
             Guards
           </Link>
-          <ChevronRight className="w-3.5 h-3.5" />
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
           <Link
             href={guardId ? `/guard-overview?guard_id=${guardId}` : "/guard-overview"}
-            className="hover:text-[#0064cb] transition-colors"
+            className="hover:text-[#0064cb] transition-colors whitespace-nowrap"
           >
             Guard Overview
           </Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-slate-600 font-medium">{currentConfig.title}</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-slate-600 font-medium whitespace-nowrap">{currentConfig.title}</span>
         </div>
         <div className="flex items-center gap-3">
           <button
             onClick={() => router.push(backUrl)}
-            className="p-2 bg-white rounded-lg border border-slate-200 text-slate-700 hover:text-[#0064cb] transition-all cursor-pointer shadow-sm"
+            className="p-2 bg-white rounded-lg border border-slate-200 text-slate-700 hover:text-[#0064cb] transition-all cursor-pointer shadow-sm shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900">
             {currentConfig.title}
           </h1>
         </div>
@@ -299,19 +299,7 @@ function GuardShiftsContent() {
                         <TableCell className="px-6 py-4"><Skeleton className="h-4 w-48 bg-slate-100" /></TableCell>
                       </TableRow>
                     ))
-                  ) : shifts.length === 0 ? (
-                    <TableRow className="hover:bg-transparent">
-                      <TableCell colSpan={8} className="text-center py-12">
-                        <div className="flex flex-col items-center justify-center">
-                          <div className="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200/70 flex items-center justify-center mb-3">
-                            <TypeIcon className="w-5 h-5 text-slate-400" />
-                          </div>
-                          <p className="text-sm font-semibold text-slate-800">No shifts found</p>
-                          <p className="text-xs text-slate-500 mt-0.5">There are no shifts available in this category.</p>
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  ) : (
+                  ) : shifts.length === 0 ? null : (
                     shifts.map((shift, index) => {
                       const startFormatted = formatDateTime(shift.start_time);
                       const endFormatted = formatDateTime(shift.end_time);
@@ -408,6 +396,16 @@ function GuardShiftsContent() {
                 </TableBody>
               </Table>
             </div>
+
+            {!isLoading && shifts.length === 0 && (
+              <div className="py-12 px-4 text-center flex flex-col items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200/70 flex items-center justify-center mb-3">
+                  <TypeIcon className="w-5 h-5 text-slate-400" />
+                </div>
+                <p className="text-sm font-semibold text-slate-800">No shifts found</p>
+                <p className="text-xs text-slate-500 mt-0.5">There are no shifts available in this category.</p>
+              </div>
+            )}
 
             {pagination && pagination.total > 0 && pagination.total_pages > 1 && (
               <div className="border-t border-slate-100 p-4">

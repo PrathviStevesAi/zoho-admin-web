@@ -168,7 +168,7 @@ export function InvoiceHeader({
               </h1>
 
               {description && (
-                <div className="absolute left-0 top-full mt-2 w-80 p-4 bg-slate-900 text-white text-[11px] rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[70] border border-slate-800 shadow-blue-900/20">
+                <div className="absolute left-0 top-full mt-2 w-[calc(100vw-3rem)] sm:w-80 p-4 bg-slate-900 text-white text-[11px] rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[70] border border-slate-800 shadow-blue-900/20">
                   <div className="absolute -top-1.5 left-6 w-3 h-3 bg-slate-900 rotate-45 border-l border-t border-slate-800" />
                   <div className="flex items-center gap-2 mb-3 pb-2 border-b border-slate-800">
                     <p className="font-bold text-blue-400">Invoice Description</p>
@@ -200,7 +200,7 @@ export function InvoiceHeader({
         )}
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 py-4">
+      <div className="flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-12 gap-y-5 sm:gap-y-6 py-3 sm:py-4">
         {!status?.toLowerCase().includes('cancelled') && (
           <>
             {actions?.is_update_payment && (
