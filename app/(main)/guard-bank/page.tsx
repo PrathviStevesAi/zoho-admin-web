@@ -339,7 +339,12 @@ function GuardBankContent() {
     }
   };
 
+  const [viewingGuardId, setViewingGuardId] = useState<string | null>(null);
+
   const handleViewGuard = async (guard: any) => {
+    if (viewingGuardId) return;
+    setViewingGuardId(guard.id);
+    let navigated = false;
     try {
       const session = await getSession() as any;
       const token = session?.accessToken;
@@ -358,13 +363,20 @@ function GuardBankContent() {
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
         console.log("Status updated to Record Touched");
+        navigated = true;
         router.push(`/guard-bank/${guard.id}`);
       } else {
-        console.error(data.message || data.detail || "Failed to update guard status");
+        const msg = data.message || data.detail || "Failed to update guard status";
+        console.error(msg);
+        toast.error(msg);
       }
     } catch (error) {
       console.error("Failed to update status:", error);
       toast.error("An error occurred while updating status");
+    } finally {
+      if (!navigated) {
+        setViewingGuardId(null);
+      }
     }
   };
 
@@ -524,6 +536,7 @@ function GuardBankContent() {
                   pageSize={pageSize}
                   loading={loading}
                   onView={handleViewGuard}
+                  viewingGuardId={viewingGuardId}
                 />
               </div>
               {renderPagination()}

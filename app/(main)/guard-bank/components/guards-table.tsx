@@ -4,7 +4,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Button } from "@/components/ui/button";
 import { FormattedDate } from "@/components/ui/formatted-date";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Phone, Calendar, Eye, Users, MapPin } from "lucide-react";
+import { Phone, Calendar, Eye, Users, MapPin, Loader2 } from "lucide-react";
 
 interface GuardsTableProps {
   guards: any[];
@@ -12,9 +12,10 @@ interface GuardsTableProps {
   pageSize: number;
   onView?: (guard: any) => void;
   loading: boolean;
+  viewingGuardId?: string | null;
 }
 
-export function GuardsTable({ guards, currentPage, pageSize, onView, loading }: GuardsTableProps) {
+export function GuardsTable({ guards, currentPage, pageSize, onView, loading, viewingGuardId }: GuardsTableProps) {
   const safeGuards = Array.isArray(guards) ? guards.filter(g => g && typeof g === "object") : [];
 
   const getSafeString = (val: any, fallback = "-") => {
@@ -132,10 +133,15 @@ export function GuardsTable({ guards, currentPage, pageSize, onView, loading }: 
                         <Button
                           variant="outline"
                           size="sm"
+                          disabled={Boolean(viewingGuardId)}
                           onClick={() => onView?.(guard)}
-                          className="h-8 px-3 bg-blue-50/70 text-[#0064cb] border-blue-200/80 hover:bg-[#0064cb] hover:text-white hover:border-[#0064cb] text-xs font-semibold rounded-lg transition-all cursor-pointer inline-flex items-center gap-1.5"
+                          className="h-8 px-3 bg-blue-50/70 text-[#0064cb] border-blue-200/80 hover:bg-[#0064cb] hover:text-white hover:border-[#0064cb] text-xs font-semibold rounded-lg transition-all cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-60 disabled:cursor-not-allowed"
                         >
-                          <Eye className="w-3.5 h-3.5" />
+                          {viewingGuardId === guard.id ? (
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          ) : (
+                            <Eye className="w-3.5 h-3.5" />
+                          )}
                           View
                         </Button>
                       </TableCell>
